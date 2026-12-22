@@ -198,15 +198,39 @@ h1 {
 @page { size: A4; margin: 0; }
 
 @media print {
-  html, body { background: #fff; width: 210mm; height: 297mm; }
-  .bar, .preview-note {
-  max-width: 640px; margin: 14px auto 0; padding: 10px 14px;
-  background: #fff6dd; border: 1px solid #E3C888; border-radius: 12px;
-  font-size: 12.5px; line-height: 1.7; color: #6A5626; text-align: center;
-}
-
-.tip { display: none !important; }
-  .viewport { display: block; padding: 0; }
-  .frame { --s: 1 !important; width: 210mm; height: 297mm; }
-  .sheet { transform: none !important; box-shadow: none; }
+  html, body {
+    background: #fff;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .bar, .preview-note, .tip { display: none !important; }
+  .viewport {
+    display: block;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .frame {
+    --s: 1 !important;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    transform: none !important;
+    box-shadow: none;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
 }
