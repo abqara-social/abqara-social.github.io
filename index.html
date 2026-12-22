@@ -18,5 +18,17 @@
 <div id="root"></div>
 <script type="module" src="./main.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<script data-goatcounter="https://abqara.goatcounter.com/count" async src="https://abqara.goatcounter.com/count.js"></script>
+<script>
+/* عدّاد فتح الفيديوهات (GoatCounter) — أرقام فقط، من غير أي بيانات شخصية */
+document.addEventListener('play', function (e) {
+  var t = e.target;
+  if (!t || t.tagName !== 'VIDEO') return;
+  var g = window.goatcounter;
+  if (!g || !g.count) return;
+  var src = (t.currentSrc || t.src || '').split('?')[0].split('/').pop() || 'video';
+  g.count({ path: 'video/' + src, title: 'فتح فيديو', event: true });
+}, true);
+</script>
 </body>
 </html>
