@@ -239,7 +239,7 @@
     if (document.querySelector('script[data-goatcounter]')) return;
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://abqara.goatcounter.com/count.js';
+    s.src = 'https://gc.zgo.at/count.js';
     s.setAttribute('data-goatcounter', 'https://abqara.goatcounter.com/count');
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
