@@ -171,7 +171,7 @@
 
       var a = document.createElement('a');
       a.className = 'qz-cert-btn';
-      a.href = '/certificate/?' + [
+      a.href = '/certificate/#' + [
         'name=' + encodeURIComponent(info.name || ''),
         'quiz=' + encodeURIComponent(info.quiz || ''),
         'grade=' + encodeURIComponent(info.grade || ''),

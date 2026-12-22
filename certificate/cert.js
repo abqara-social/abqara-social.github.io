@@ -11,15 +11,33 @@
     if (max && s.length > max) s = s.slice(0, max).trim() + '…';
     return s;
   }
+  function cleanNumber(v, max) {
+    var s = clean(v, 16);
+    if (!/^\d{1,6}$/.test(s)) return '';
+    var n = Number(s);
+    if (!Number.isSafeInteger(n) || n < 0 || n > max) return '';
+    return String(n);
+  }
 
-  var q = new URLSearchParams(location.search);
+  /* بيانات الشهادة في الـ fragment، فتفضل داخل المتصفح ولا تُرسل مع الطلب. */
+  var q = new URLSearchParams((location.hash || '').replace(/^#/, ''));
   var name = clean(q.get('name'), 70);
   var quiz = clean(q.get('quiz'), 150);
   var grade = clean(q.get('grade'), 70);
-  var score = clean(q.get('score'), 10);
-  var total = clean(q.get('total'), 10);
-  var pct = clean(q.get('pct'), 6);
+  var score = cleanNumber(q.get('score'), 100000);
+  var total = cleanNumber(q.get('total'), 100000);
+  var pct = cleanNumber(q.get('pct'), 100);
   var dateParam = q.get('date');
+
+  /* امسح البيانات من شريط العنوان ومن مدخل الهيستوري بعد قراءتها. */
+  if (location.search || location.hash) {
+    try { history.replaceState(history.state, '', location.pathname); }
+    catch (e) { location.replace(location.pathname); }
+  }
+  if (!total || Number(total) === 0 || (score && Number(score) > Number(total))) {
+    score = '';
+    total = '';
+  }
 
   /* الاسم */
   var elStudent = document.getElementById('student');
