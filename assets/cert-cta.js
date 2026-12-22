@@ -110,12 +110,15 @@
     }
     if (score === null || !total) return null;
 
-    var pct = firstNum(/(\d+)\s*%/, text);
-    if (pct === null) {
-      var pctEl = document.querySelector('.qz-result-percent, .qz-score-percent, .mal-result-percent');
-      if (pctEl) pct = firstNum(/(\d+)/, pctEl.textContent);
+    /* النسبة بتتحسب من الدرجة نفسها عشان متتعارضش معاها */
+    var pct = Math.round((score / total) * 100);
+    if (isNaN(pct)) {
+      pct = firstNum(/(\d+)\s*%/, text);
+      if (pct === null) {
+        var pctEl = document.querySelector('.qz-result-percent, .qz-score-percent, .mal-result-percent');
+        if (pctEl) pct = firstNum(/(\d+)/, pctEl.textContent);
+      }
     }
-    if (pct === null) pct = Math.round((score / total) * 100);
 
     var name = nameFromText(text) || nameFromDom();
 
