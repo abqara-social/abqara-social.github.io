@@ -1,0 +1,212 @@
+/* شهادة تقدير — العباقرة في الدراسات الاجتماعية */
+@font-face { font-family: 'AmiriX'; src: url('fonts/Amiri-Regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'AmiriX'; src: url('fonts/Amiri-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'TajawalX'; src: url('fonts/Tajawal-Regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'TajawalX'; src: url('fonts/Tajawal-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: #e9e3d8;
+  font-family: 'TajawalX', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  color: #1B2A4A;
+  direction: rtl;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- شريط الأزرار ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px;
+  background: #0b1f33;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+.bar-link { color: #f2e3bd; text-decoration: none; font-size: 14px; padding: 6px 8px; }
+.bar-actions { display: flex; gap: 8px; }
+.btn {
+  border: 0; border-radius: 12px; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  padding: 10px 14px; line-height: 1;
+}
+.btn-gold { background: linear-gradient(135deg,#E7CE86,#B8892B 55%,#E7CE86); color: #16233D; }
+.btn-dark { background: #1B2A4A; color: #fff; border: 1px solid #46608c; }
+.btn:disabled { opacity: .6; }
+
+.preview-note {
+  max-width: 640px; margin: 14px auto 0; padding: 10px 14px;
+  background: #fff6dd; border: 1px solid #E3C888; border-radius: 12px;
+  font-size: 12.5px; line-height: 1.7; color: #6A5626; text-align: center;
+}
+
+.tip {
+  max-width: 720px; margin: 10px auto 24px; padding: 0 14px;
+  font-size: 12.5px; line-height: 1.7; color: #5b6478; text-align: center;
+}
+
+/* ---------- معاينة على الموبايل ---------- */
+.viewport { display: flex; justify-content: center; padding: 12px 8px; }
+.frame {
+  --s: 1;
+  position: relative;
+  width: calc(210mm * var(--s));
+  height: calc(297mm * var(--s));
+}
+.sheet {
+  position: absolute; top: 0; left: 0;
+  width: 210mm; height: 297mm; overflow: hidden;
+  transform: scale(var(--s)); transform-origin: top left;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  background: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #FDFAF1 45%, #F8F1DF 100%);
+}
+
+/* ---------- الإطار ---------- */
+.frame-line { position: absolute; inset: 7mm; }
+.frame-line span { position: absolute; }
+.bar-t { top: 0; left: 0; right: 0; height: 1.7mm; background: linear-gradient(90deg,#E3C888,#B8892B 28%,#EBD79F 52%,#B8892B 74%,#E3C888); }
+.bar-b { bottom: 0; left: 0; right: 0; height: 1.7mm; background: linear-gradient(90deg,#E3C888,#B8892B 28%,#EBD79F 52%,#B8892B 74%,#E3C888); }
+.bar-l { top: 0; bottom: 0; left: 0; width: 1.7mm; background: linear-gradient(180deg,#E3C888,#B8892B 28%,#EBD79F 52%,#B8892B 74%,#E3C888); }
+.bar-r { top: 0; bottom: 0; right: 0; width: 1.7mm; background: linear-gradient(180deg,#E3C888,#B8892B 28%,#EBD79F 52%,#B8892B 74%,#E3C888); }
+.hair1 { position: absolute; inset: 11.9mm; border: 0.4mm solid #C09A4E; }
+.hair2 { position: absolute; inset: 13.8mm; border: 0.18mm solid #1B2A4A; opacity: .45; }
+
+.corner {
+  position: absolute; width: 26mm; height: 26mm;
+  background: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTQwIDE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNCAxMzYgTDQgNTggQzQgMjggMjggNCA1OCA0IEwxMzYgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzA5QTRFIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0xNCAxMzYgTDE0IDYyIEMxNCAzNiAzNiAxNCA2MiAxNCBMMTM2IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQjJBNEEiIHN0cm9rZS13aWR0aD0iMC45IiBvcGFjaXR5PSIwLjUiLz48cGF0aCBkPSJNNDAgMzQgQzU2IDQwIDQwIDU2IDM0IDQwIEMzMCAzMCA0MCAyNCA0OCAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzA5QTRFIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0zNCA0MCBDMjIgNDQgMTYgNTYgMjAgNjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0MwOUE0RSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cGF0aCBkPSJNNDAgMzQgQzQ0IDIyIDU2IDE2IDY2IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMDlBNEUiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIzNCIgcj0iMi42IiBmaWxsPSIjQzA5QTRFIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSI2NiIgcj0iMS43IiBmaWxsPSIjQzA5QTRFIi8+PGNpcmNsZSBjeD0iNjYiIGN5PSIyMCIgcj0iMS43IiBmaWxsPSIjQzA5QTRFIi8+PHBhdGggZD0iTTc0IDQgTDgyIDQgTTQgNzQgTDQgODIiIHN0cm9rZT0iIzFCMkE0QSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjY1Ii8+PC9zdmc+") no-repeat center / contain;
+}
+.c-tl { top: 11.4mm; left: 11.4mm; }
+.c-tr { top: 11.4mm; right: 11.4mm; transform: scaleX(-1); }
+.c-bl { bottom: 11.4mm; left: 11.4mm; transform: scaleY(-1); }
+.c-br { bottom: 11.4mm; right: 11.4mm; transform: scale(-1,-1); }
+
+/* ---------- المحتوى ---------- */
+.content {
+  position: absolute; inset: 0;
+  padding: 20mm 26mm 16mm;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+
+.medallion {
+  width: 33mm; height: 33mm; border-radius: 50%; padding: 1.2mm; flex: none;
+  background: linear-gradient(135deg,#E7CE86,#B8892B 45%,#EFDDAE 70%,#B8892B);
+  box-shadow: 0 0.6mm 2.2mm rgba(27,42,74,.16);
+}
+.medallion img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; display: block; border: 0.5mm solid #FDFAF1; }
+
+.platform { margin-top: 5mm; font-weight: 700; font-size: 13.4pt; color: #1B2A4A; }
+.platform .thin { font-weight: 400; color: #6C7A90; font-size: 10pt; display: block; margin-top: 1.4mm; }
+
+.divider {
+  width: 84mm; height: 9mm; margin-top: 4.5mm; flex: none;
+  background: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjIwIDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik00IDEyIEg4NCIgc3Ryb2tlPSIjQzA5QTRFIiBzdHJva2Utd2lkdGg9IjEuMSIvPjxwYXRoIGQ9Ik0xMzYgMTIgSDIxNiIgc3Ryb2tlPSIjQzA5QTRFIiBzdHJva2Utd2lkdGg9IjEuMSIvPjxwYXRoIGQ9Ik0xMTAgMyBMMTE5IDEyIEwxMTAgMjEgTDEwMSAxMiBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMDlBNEUiIHN0cm9rZS13aWR0aD0iMS4zIi8+PHBhdGggZD0iTTExMCA3LjUgTDExNC41IDEyIEwxMTAgMTYuNSBMMTA1LjUgMTIgWiIgZmlsbD0iI0MwOUE0RSIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNDMDlBNEUiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMiIgcj0iMiIgZmlsbD0iI0MwOUE0RSIvPjwvc3ZnPg==") no-repeat center / contain;
+}
+
+h1 {
+  font-family: 'AmiriX', serif; font-weight: 700;
+  font-size: 50pt; line-height: 1.16; color: #16233D; margin-top: 0.5mm;
+}
+
+.subject {
+  margin-top: 4mm; display: inline-block; padding: 1.4mm 10mm 1.8mm;
+  font-weight: 700; font-size: 15pt; color: #8A6A24;
+  border-top: 0.35mm solid #C09A4E; border-bottom: 0.35mm solid #C09A4E;
+}
+
+.lead { margin-top: 9mm; font-size: 14pt; color: #3A4761; }
+
+.student {
+  font-family: 'AmiriX', serif; font-weight: 700;
+  font-size: 33pt; line-height: 1.25; color: #16233D;
+  margin-top: 3mm; padding: 0 6mm 3mm;
+  min-width: 118mm; max-width: 158mm;
+  border-bottom: 0.45mm solid #9C8555;
+  overflow-wrap: anywhere;
+}
+
+.facts { width: 158mm; margin-top: 6mm; display: flex; flex-direction: column; gap: 2.4mm; }
+.fact { display: flex; align-items: baseline; gap: 3mm; font-size: 12.5pt; }
+.fact-key { flex: none; width: 20mm; text-align: right; color: #6C7A90; font-size: 10.5pt; }
+.fact-val { flex: 1; text-align: right; color: #1B2A4A; font-weight: 500; line-height: 1.45; }
+.fact-score .fact-val { font-weight: 700; color: #8A6A24; font-size: 14pt; }
+
+.reason {
+  margin-top: 6.5mm; width: 158mm;
+  font-family: 'AmiriX', serif; font-size: 15.5pt; line-height: 1.5; color: #16233D;
+}
+
+.seal {
+  width: 27mm; height: 27mm; margin-top: 9mm; opacity: .95; flex: none;
+  background: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjkyIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMDlBNEUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0MwOUE0RSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMDlBNEUiIHN0cm9rZS13aWR0aD0iMC44IiBvcGFjaXR5PSIwLjciLz48cGF0aCBkPSJNMTAwIDUyIEwxMTAgODIgTDE0MiA4MiBMMTE2IDEwMCBMMTI2IDEzMCBMMTAwIDExMiBMNzQgMTMwIEw4NCAxMDAgTDU4IDgyIEw5MCA4MiBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMDlBNEUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTUyIiByPSIzIiBmaWxsPSIjQzA5QTRFIi8+PC9zdmc+") no-repeat center / contain;
+}
+
+.spacer { flex: 1 1 0; min-height: 4mm; }
+
+.bottom {
+  width: 100%;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm;
+  padding-top: 8mm;
+}
+.sig { width: 62mm; text-align: center; }
+.sig .sigline { height: 13mm; border-bottom: 0.4mm solid #9C8555; }
+.sig .sig-name { margin-top: 2.4mm; font-family: 'AmiriX', serif; font-weight: 700; font-size: 15pt; color: #16233D; }
+.sig .sig-role { margin-top: 0.8mm; font-size: 9.2pt; color: #6C7A90; }
+
+.date { width: 46mm; text-align: center; }
+.date .sigline { height: 13mm; border-bottom: 0.4mm solid #9C8555; }
+.date .sig-name { margin-top: 2.4mm; font-size: 11.4pt; color: #1B2A4A; font-weight: 700; }
+.date .sig-role { margin-top: 0.8mm; font-size: 9pt; color: #6C7A90; }
+
+.qr { width: 24mm; text-align: center; }
+.qr img { width: 20mm; height: 20mm; display: block; margin: 0 auto; }
+.qr .cap { font-size: 6.8pt; color: #6C7A90; margin-top: 1.3mm; line-height: 1.35; }
+
+
+/* ---------- تصغير تلقائي لو الاسم أو عنوان الاختبار طويل ---------- */
+.compact .medallion { width: 27mm; height: 27mm; }
+.compact .platform { margin-top: 3.6mm; font-size: 12.4pt; }
+.compact .platform .thin { font-size: 9.4pt; margin-top: 1mm; }
+.compact .divider { margin-top: 3mm; height: 8mm; }
+.compact h1 { font-size: 40pt; }
+.compact .subject { margin-top: 3mm; font-size: 14pt; padding: 1.1mm 9mm 1.4mm; }
+.compact .lead { margin-top: 5mm; font-size: 13pt; }
+.compact .student { font-size: 25pt; padding-bottom: 2.2mm; margin-top: 2mm; }
+.compact .facts { margin-top: 4mm; gap: 1.6mm; }
+.compact .fact { font-size: 11.8pt; }
+.compact .fact-score .fact-val { font-size: 13pt; }
+.compact .reason { margin-top: 4mm; font-size: 14pt; }
+.compact .seal { width: 22mm; height: 22mm; margin-top: 5mm; }
+.compact .bottom { padding-top: 5mm; }
+.compact .sig .sigline, .compact .date .sigline { height: 11mm; }
+
+.compact2 .medallion { width: 24mm; height: 24mm; }
+.compact2 .platform { margin-top: 3mm; font-size: 11.6pt; }
+.compact2 h1 { font-size: 34pt; }
+.compact2 .subject { margin-top: 2.4mm; font-size: 12.6pt; }
+.compact2 .lead { margin-top: 4mm; font-size: 12pt; }
+.compact2 .student { font-size: 21pt; padding-bottom: 1.8mm; }
+.compact2 .facts { margin-top: 3mm; gap: 1.2mm; }
+.compact2 .fact { font-size: 11pt; }
+.compact2 .reason { margin-top: 3mm; font-size: 12.6pt; }
+.compact2 .seal { width: 18mm; height: 18mm; margin-top: 3.5mm; }
+.compact2 .bottom { padding-top: 4mm; }
+.compact2 .sig .sigline, .compact2 .date .sigline { height: 9mm; }
+.compact2 .qr img { width: 17mm; height: 17mm; }
+
+/* ---------- الطباعة ---------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff; width: 210mm; height: 297mm; }
+  .bar, .preview-note {
+  max-width: 640px; margin: 14px auto 0; padding: 10px 14px;
+  background: #fff6dd; border: 1px solid #E3C888; border-radius: 12px;
+  font-size: 12.5px; line-height: 1.7; color: #6A5626; text-align: center;
+}
+
+.tip { display: none !important; }
+  .viewport { display: block; padding: 0; }
+  .frame { --s: 1 !important; width: 210mm; height: 297mm; }
+  .sheet { transform: none !important; box-shadow: none; }
+}
