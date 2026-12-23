@@ -1,0 +1,182 @@
+/* وضع العرض العرضي للشاشات الكبيرة (لاب / شاشة عرض في الفصل) — منصة العباقرة
+   كل اللي هنا شغال من ١٠٢٤ بكسل عرض وفوق بس.
+   تحت كده (الموبايل) مفيش أي قاعدة هنا بتشتغل، فالتصميم زي ما هو بالحرف.
+   الملف ده بيتحمّل بعد ستايل كل صفحة، وكل القواعد هنا بأولوية أعلى
+   (.file-card .qz-...) عشان تكسب في كل أجيال صفحات الاختبار. */
+
+.qz-fs-bar { display: none; }
+
+@media (min-width: 1024px) {
+  /* ---------- شريط ملء الشاشة ---------- */
+  .qz-fs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: 10px max(16px, calc((100% - 1120px) / 2));
+    background: var(--ds-page, #f4efec);
+  }
+  .qz-fs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--ds-hairline, rgb(77 53 51 / .1));
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ds-ink, #4d3533);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgb(77 53 51 / .1);
+  }
+  .qz-fs-btn:hover { border-color: var(--ds-ink-4, rgb(77 53 51 / .2)); }
+  .qz-fs-btn:focus-visible { outline: 2px solid var(--ds-ink, #4d3533); outline-offset: 2px; }
+  .qz-fs-btn.is-on { background: var(--ds-ink, #4d3533); color: #fff; border-color: transparent; }
+  .qz-fs-ico { font-size: 16px; line-height: 1; }
+
+  /* ---------- الكارت والمساحة ---------- */
+  .file-card,
+  .file-card[data-width] {
+    max-width: 1120px;
+    padding: 30px 52px 64px;
+    font-size: 17px;
+    line-height: 28px;
+  }
+  .file-card .file-title { font-size: 36px; line-height: 1.25; }
+  .file-card .file-fact { font-size: 16px; line-height: 1.5; }
+  .file-card .file-intro { font-size: 19px; line-height: 1.75; }
+  .file-card .file-group-title,
+  .file-card .file-group-heading { font-size: 26px; line-height: 1.3; }
+  .file-card .file-group-label { font-size: 14px; }
+  .file-card .file-p,
+  .file-card .file-paragraph { font-size: 18px; line-height: 1.8; }
+  .file-card .file-bullets { font-size: 18px; line-height: 1.8; }
+  .file-card .file-row-name { font-size: 17px; }
+  .file-card .file-row-detail { font-size: 14.5px; line-height: 1.6; }
+  .file-card .file-row-value { font-size: 17px; }
+  .file-card .file-closing { font-size: 14px; line-height: 1.7; }
+
+  .file-card .qz-hero-row { gap: 26px; }
+  .file-card .qz-portrait { width: 132px; height: 132px; border-radius: 28px; }
+
+  /* في شاشة السؤال: الهيدر بيبقى مضغوط عشان السؤال والخريطة والاختيارات
+     يبانوا مع بعض من غير تمرير (الصفحة الأولى وصفحة النتيجة زي ما هي). */
+  .file-card:has(.qz-stage) .file-intro { display: none; }
+  .file-card:has(.qz-stage) .file-header { gap: 10px; }
+  .file-card:has(.qz-stage) .qz-hero-row { gap: 16px; }
+  .file-card:has(.qz-stage) .file-title { font-size: 24px; line-height: 1.35; }
+  .file-card:has(.qz-stage) .file-fact { font-size: 14px; }
+  .file-card:has(.qz-stage) .qz-portrait { width: 64px; height: 64px; border-radius: 16px; }
+
+  /* ---------- السؤال ---------- */
+  .file-card .qz-stage { max-width: 100%; gap: 22px; }
+  .file-card .qz-progress { gap: 12px; }
+  .file-card .qz-progress-meta { font-size: 17px; }
+  .file-card .qz-bar { height: 10px; }
+  .file-card .qz-topic { font-size: 15px; }
+  .file-card .qz-question {
+    font-size: 30px;
+    line-height: 1.55;
+    max-width: 1040px;
+  }
+
+  /* ---------- الاختيارات ---------- */
+  .file-card .qz-options { gap: 14px; }
+  .file-card .qz-option {
+    min-height: 68px;
+    padding: 18px 20px;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .file-card .qz-option-text { flex: 1 1 auto; }
+  .file-card .qz-letter {
+    flex-basis: 32px;
+    height: 32px;
+    margin-top: 0;
+    align-self: center;
+    font-size: 15px;
+  }
+  .file-card .qz-mark { font-size: 15px; }
+  .file-card .qz-select { min-height: 52px; font-size: 16px; }
+  .file-card .qz-match-row .qz-option-text { flex-basis: 220px; }
+
+  /* الاختيارات الأربعة القصيرة بتتعرض في عمودين (wide.js بيحددها) */
+  .file-card .qz-options.qz-options--two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+  .file-card .qz-options.qz-options--two-col > .qz-option {
+    min-width: 0;
+    height: 100%;
+  }
+
+  /* ---------- الخريطة / الصورة ---------- */
+  .file-card .qz-figure { margin: 6px 0 2px; }
+  /* الخرايط SVG: الارتفاع هو اللي بيحدد الحجم، والعرض بيتحسب من نسبة الرسمة */
+  .file-card .qz-svg {
+    height: 48vh;
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+  }
+  /* الصور: بتكبر لحد ٩٤٠ بكسل من غير تشويه */
+  .file-card .qz-photo-img,
+  .file-card img.qz-photo,
+  .file-card .qz-figure img {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 940px);
+    max-height: 48vh;
+    object-fit: contain;
+  }
+  .file-card .qz-figure-cap,
+  .file-card .qz-photo-cap { font-size: 14px; line-height: 1.6; }
+  .file-card .qz-map-legend { font-size: 15px; grid-template-columns: 1fr 1fr; }
+  .file-card .qz-map-num { flex-basis: 22px; height: 22px; font-size: 13px; }
+
+  /* ---------- التصحيح الفوري ---------- */
+  .file-card .qz-feedback { padding: 18px 22px; }
+  .file-card .qz-verdict { font-size: 19px; }
+  .file-card .qz-correct { font-size: 17px; line-height: 1.8; }
+  .file-card .qz-why { font-size: 17px; line-height: 1.85; }
+
+  /* ---------- الأزرار ---------- */
+  .file-card .qz-btn { min-height: 56px; padding: 0 28px; font-size: 18px; }
+  .file-card .qz-hint { font-size: 15px; }
+  .file-card .qz-name-label { font-size: 16px; }
+  .file-card .qz-name-input { min-height: 60px; font-size: 19px; }
+  .file-card .qz-send-btn { min-height: 58px; font-size: 19px; }
+
+  /* ---------- النتيجة ---------- */
+  .file-card .qz-result-score { font-size: 64px; }
+  .file-card .qz-result-total { font-size: 26px; }
+  .file-card .qz-result-label { font-size: 16px; }
+  .file-card .qz-result-percent { font-size: 19px; }
+  .file-card .qz-result-message { font-size: 18px; line-height: 1.7; }
+  .file-card .qz-review li { padding: 16px 18px; }
+  .file-card .qz-review-topic { font-size: 14px; }
+  .file-card .qz-review-question { font-size: 17px; line-height: 1.7; }
+  .file-card .qz-review-answer { font-size: 17px; }
+}
+
+@media (min-width: 1500px) {
+  .file-card,
+  .file-card[data-width] { max-width: 1320px; padding: 34px 64px 72px; }
+  .qz-fs-bar { padding-inline: max(16px, calc((100% - 1320px) / 2)); }
+  .file-card .file-title { font-size: 40px; }
+  .file-card .qz-question { font-size: 34px; max-width: 1200px; }
+  .file-card .qz-option { font-size: 21px; min-height: 74px; }
+  .file-card .qz-svg { height: 52vh; }
+  .file-card .qz-photo-img,
+  .file-card img.qz-photo,
+  .file-card .qz-figure img { max-width: min(100%, 1080px); max-height: 52vh; }
+  .file-card .qz-result-score { font-size: 72px; }
+}
