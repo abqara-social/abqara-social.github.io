@@ -109,15 +109,19 @@
     var qs = Object.keys(params).map(function (k) {
       return k + '=' + encodeURIComponent(params[k]);
     }).join('&');
+    function retry() {
+      return sleep(900 * (tries + 1)).then(function () { return api(path, params, tries + 1); });
+    }
     return fetch(SITE + path + '?' + qs, {
       headers: { 'Authorization': 'Bearer ' + TOKEN }
     }).then(function (r) {
       // العدّاد بيحدد عدد الطلبات في الثانية، فبنستنى ونعيد لو رجّع 429
-      if (r.status === 429 && tries < 4) {
-        return sleep(700 * (tries + 1)).then(function () { return api(path, params, tries + 1); });
-      }
+      if (r.status === 429 && tries < 4) return retry();
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
+    }).catch(function (e) {
+      if (tries < 2) return retry();
+      throw e;
     });
   }
 
@@ -127,25 +131,19 @@
     var now = new Date();
     var today = localYMD(now);
     var end = isoZ(now);
-    var start7 = isoZ(localMidnightUTC(addDays(today, -6)));
     var start30 = isoZ(localMidnightUTC(addDays(today, -29)));
     var dates = [];
     for (var i = 6; i >= 0; i--) dates.push(addDays(today, -i));
 
     var out = { at: now.getTime(), todayYMD: today, dates: dates };
 
-    // واحد ورا التاني وبفاصل بسيط، عشان حد الطلبات في العدّاد
-    return api('/api/v0/stats/total', { start: start7, end: end })
-      .then(function (r) {
-        out.week = Number(r.total) || 0;
-        out.weekStats = r.stats || [];
-        return sleep(450).then(function () {
-          return api('/api/v0/stats/total', { start: start30, end: end });
-        });
-      })
+    // طلبين بس: الإجماليات (٣٠ يوم بالتفصيل اليومي) + قايمة الصفحات.
+    // بينهم فاصل، عشان حد الطلبات في العدّاد (٤ في الثانية).
+    return api('/api/v0/stats/total', { start: start30, end: end })
       .then(function (r) {
         out.month = Number(r.total) || 0;
-        return sleep(450).then(function () {
+        out.weekStats = r.stats || [];
+        return sleep(1300).then(function () {
           return api('/api/v0/stats/hits', { start: start30, end: end, limit: 100 });
         });
       })
@@ -164,6 +162,7 @@
     });
 
     var todayN = byDay[raw.todayYMD] || 0;
+    var weekN = days.reduce(function (a, d) { return a + d.n; }, 0);
 
     var home = 0;
     var quizzes = {};
@@ -204,7 +203,7 @@
     return {
       at: raw.at,
       today: todayN,
-      week: raw.week,
+      week: weekN,
       month: raw.month,
       days: days,
       home: home,
