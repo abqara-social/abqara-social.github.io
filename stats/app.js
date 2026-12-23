@@ -100,13 +100,22 @@
     } catch (e) { return ''; }
   }
 
-  function api(path, params) {
+  function sleep(ms) {
+    return new Promise(function (res) { setTimeout(res, ms); });
+  }
+
+  function api(path, params, tries) {
+    tries = tries || 0;
     var qs = Object.keys(params).map(function (k) {
       return k + '=' + encodeURIComponent(params[k]);
     }).join('&');
     return fetch(SITE + path + '?' + qs, {
       headers: { 'Authorization': 'Bearer ' + TOKEN }
     }).then(function (r) {
+      // العدّاد بيحدد عدد الطلبات في الثانية، فبنستنى ونعيد لو رجّع 429
+      if (r.status === 429 && tries < 4) {
+        return sleep(700 * (tries + 1)).then(function () { return api(path, params, tries + 1); });
+      }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
@@ -118,7 +127,6 @@
     var now = new Date();
     var today = localYMD(now);
     var end = isoZ(now);
-    var startToday = isoZ(localMidnightUTC(today));
     var start7 = isoZ(localMidnightUTC(addDays(today, -6)));
     var start30 = isoZ(localMidnightUTC(addDays(today, -29)));
     var dates = [];
@@ -126,11 +134,21 @@
 
     var out = { at: now.getTime(), todayYMD: today, dates: dates };
 
-    // واحد ورا التاني عشان حد الطلبات في العدّاد (٤ في الثانية)
-    return api('/api/v0/stats/total', { start: startToday, end: end })
-      .then(function (r) { out.today = Number(r.total) || 0; return api('/api/v0/stats/total', { start: start7, end: end }); })
-      .then(function (r) { out.week = Number(r.total) || 0; out.weekStats = r.stats || []; return api('/api/v0/stats/total', { start: start30, end: end }); })
-      .then(function (r) { out.month = Number(r.total) || 0; return api('/api/v0/stats/hits', { start: start30, end: end, limit: 100 }); })
+    // واحد ورا التاني وبفاصل بسيط، عشان حد الطلبات في العدّاد
+    return api('/api/v0/stats/total', { start: start7, end: end })
+      .then(function (r) {
+        out.week = Number(r.total) || 0;
+        out.weekStats = r.stats || [];
+        return sleep(450).then(function () {
+          return api('/api/v0/stats/total', { start: start30, end: end });
+        });
+      })
+      .then(function (r) {
+        out.month = Number(r.total) || 0;
+        return sleep(450).then(function () {
+          return api('/api/v0/stats/hits', { start: start30, end: end, limit: 100 });
+        });
+      })
       .then(function (r) { out.hits = r.hits || []; return out; });
   }
 
@@ -144,6 +162,8 @@
     var days = raw.dates.map(function (ymd) {
       return { ymd: ymd, name: DAY_NAMES[weekdayIndex(ymd)], n: byDay[ymd] || 0 };
     });
+
+    var todayN = byDay[raw.todayYMD] || 0;
 
     var home = 0;
     var quizzes = {};
@@ -183,7 +203,7 @@
 
     return {
       at: raw.at,
-      today: raw.today,
+      today: todayN,
       week: raw.week,
       month: raw.month,
       days: days,
