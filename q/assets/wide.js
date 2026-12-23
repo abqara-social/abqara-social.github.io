@@ -92,6 +92,19 @@
       }
       if (allShort) el.classList.add("qz-options--two-col");
     }
+    /* صندوق التصحيح في بعض الأجيال <div> من غير كلاس — بنسميه عشان نعرف نحطه
+       في العمود الشمال في وضع العمودين على الشاشات الكبيرة. */
+    var stages = document.querySelectorAll(".qz-stage");
+    for (var k = 0; k < stages.length; k++) {
+      var kids = stages[k].children;
+      for (var m = 0; m < kids.length; m++) {
+        var kid = kids[m];
+        if (kid.tagName === "DIV" && !kid.className && !kid.hasAttribute("data-wide-host")) {
+          kid.setAttribute("data-wide-host", "1");
+          kid.classList.add("qz-feedback-host");
+        }
+      }
+    }
   }
 
   var pending = false;

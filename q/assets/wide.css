@@ -170,6 +170,67 @@
 @media (min-width: 1500px) {
   .file-card,
   .file-card[data-width] { max-width: 1320px; padding: 34px 64px 72px; }
+
+  /* ---------- سؤال بخريطة/صورة: السؤال والاختيارات في عمود، والخريطة جانبها ---------- */
+  .file-card .qz-stage:has(.qz-figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "progress progress"
+      "topic    topic"
+      "figure   question"
+      "figure   options"
+      "figure   feedback"
+      "figure   actions";
+    column-gap: 44px;
+    row-gap: 18px;
+    align-items: start;
+  }
+  .file-card .qz-stage:has(.qz-figure) > .qz-progress { grid-area: progress; }
+  .file-card .qz-stage:has(.qz-figure) > .qz-topic { grid-area: topic; }
+  .file-card .qz-stage:has(.qz-figure) > .qz-question {
+    grid-area: question;
+    max-width: none;
+    font-size: 30px;
+    line-height: 1.5;
+  }
+  .file-card .qz-stage:has(.qz-figure) > .qz-figure {
+    grid-area: figure;
+    align-self: start;
+    margin: 0;
+    width: 100%;
+  }
+  .file-card .qz-stage:has(.qz-figure) > .qz-options { grid-area: options; }
+  .file-card .qz-stage:has(.qz-figure) > .qz-feedback,
+  .file-card .qz-stage:has(.qz-figure) > .qz-feedback-host { grid-area: feedback; }
+  .file-card .qz-stage:has(.qz-figure) > .qz-actions { grid-area: actions; }
+  .file-card .qz-stage:has(.qz-figure) > *:not(.qz-progress):not(.qz-topic):not(.qz-question):not(.qz-figure):not(.qz-options):not(.qz-feedback):not(.qz-actions):not(.qz-feedback-host) { grid-column: 2; }
+
+  /* الخريطة/الصورة بتملأ عمودها بنسبة أبعادها من غير تشويه ولا فراغ */
+  .file-card .qz-stage:has(.qz-figure) .qz-figure .qz-photo,
+  .file-card .qz-stage:has(.qz-figure) img.qz-photo,
+  .file-card .qz-stage:has(.qz-figure) .qz-photo-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+  .file-card .qz-stage:has(.qz-figure) .qz-svg {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+  }
+  /* في العمود الضيق الاختيارات بتبقى عمود واحد */
+  .file-card .qz-stage:has(.qz-figure) .qz-options.qz-options--two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ---------- سؤال من غير خريطة: عمود مريح في وسط الشاشة ---------- */
+  .file-card .qz-stage:not(:has(.qz-figure)) {
+    max-width: 880px;
+    margin-inline: auto;
+  }
   .qz-fs-bar { padding-inline: max(16px, calc((100% - 1320px) / 2)); }
   .file-card .file-title { font-size: 40px; }
   .file-card .qz-question { font-size: 34px; max-width: 1200px; }
@@ -179,4 +240,14 @@
   .file-card img.qz-photo,
   .file-card .qz-figure img { max-width: min(100%, 1080px); max-height: 52vh; }
   .file-card .qz-result-score { font-size: 72px; }
+}
+
+@media (min-width: 1900px) {
+  /* على الشاشات الكبيرة جدًا: شاشة السؤال بس هي اللي بتوسع — صفحة البداية والنتيجة زي ما هي */
+  .file-card:has(.qz-stage),
+  .file-card[data-width]:has(.qz-stage) { max-width: 1560px; }
+  .qz-fs-bar { padding-inline: max(16px, calc((100% - 1560px) / 2)); }
+  .file-card:has(.qz-stage) .qz-question { font-size: 34px; }
+  .file-card:has(.qz-stage) .qz-option { font-size: 22px; min-height: 78px; }
+  .file-card .qz-stage:not(:has(.qz-figure)) { max-width: 980px; }
 }
