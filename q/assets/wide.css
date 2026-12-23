@@ -38,7 +38,7 @@
   .qz-fs-btn:hover { border-color: var(--ds-ink-4, rgb(77 53 51 / .2)); }
   .qz-fs-btn:focus-visible { outline: 2px solid var(--ds-ink, #4d3533); outline-offset: 2px; }
   .qz-fs-btn.is-on { background: var(--ds-ink, #4d3533); color: #fff; border-color: transparent; }
-  .qz-fs-ico { font-size: 16px; line-height: 1; }
+  .qz-fs-ico { flex: 0 0 auto; display: block; }
 
   /* ---------- الكارت والمساحة ---------- */
   .file-card,
