@@ -108,7 +108,7 @@ body{
   transition:height .25s ease;
 }
 .col.is-zero .col-bar{background:var(--line);min-height:4px}
-.col.is-today .col-bar{background:linear-gradient(180deg,#c9443f,#d76b5f)}
+.col.is-today .col-bar{background:linear-gradient(180deg,#2f5f58,#4f9187)}
 .col-d{font-size:10.5px;line-height:1.4;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* الصفوف */
