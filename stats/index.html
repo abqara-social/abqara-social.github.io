@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>إحصائيات المنصة — العباقرة في الدراسات الاجتماعية</title>
+<meta name="description" content="عدد زيارات منصة العباقرة في الدراسات الاجتماعية وأكثر الصفحات زيارة." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f4efec" />
+<link rel="icon" href="/icon.jpg" />
+<link rel="apple-touch-icon" href="/icon.jpg" />
+<link rel="stylesheet" href="./stats.css" />
+</head>
+<body>
+
+<div class="bar">
+  <a class="bar-link" href="/">→ المنصة</a>
+  <button class="bar-btn" id="reload" type="button">حدّث الأرقام</button>
+</div>
+
+<main class="wrap">
+
+  <header class="head">
+    <h1 class="title">إحصائيات المنصة</h1>
+    <p class="sub">العباقرة في الدراسات الاجتماعية — مصطفى رمضان</p>
+  </header>
+
+  <section class="cards" aria-label="عدد الزيارات">
+    <div class="card">
+      <span class="card-k">النهاردة</span>
+      <span class="card-v" id="v-today">—</span>
+    </div>
+    <div class="card">
+      <span class="card-k">آخر ٧ أيام</span>
+      <span class="card-v" id="v-week">—</span>
+    </div>
+    <div class="card">
+      <span class="card-k">آخر ٣٠ يوم</span>
+      <span class="card-v" id="v-month">—</span>
+    </div>
+  </section>
+
+  <p class="note" id="note" hidden></p>
+
+  <section class="panel">
+    <h2 class="panel-h">آخر ٧ أيام</h2>
+    <div class="chart" id="chart" aria-label="رسم بياني لزيارات آخر سبعة أيام"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-h">أكثر الصفحات زيارة</h2>
+    <div class="rows" id="pages">
+      <p class="empty">بيتم التحميل…</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-h">الفيديوهات الأكثر مشاهدة</h2>
+    <div class="rows" id="videos">
+      <p class="empty">بيتم التحميل…</p>
+    </div>
+  </section>
+
+  <p class="foot" id="foot">الأرقام من عدّاد الزيارات، وبتتحدث أول ما تفتح الصفحة.</p>
+
+  <noscript><p class="empty">الصفحة دي محتاجة JavaScript تشتغل.</p></noscript>
+
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+:root{
+  --bg:#f4efec;
+  --card:#ffffff;
+  --muted:#f6f2ef;
+  --ink:#4d3533;
+  --ink2:rgba(77,53,51,.7);
+  --ink3:rgba(77,53,51,.5);
+  --line:rgba(77,53,51,.1);
+  --teal:#4f9187;
+  --display:"Aime",Georgia,"Noto Naskh Arabic","Times New Roman",serif;
+  --text:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* الشريط العلوي */
+.bar{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 16px;
+  background:rgba(244,239,236,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar-link{
+  color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;
+  padding:6px 2px;
+}
+.bar-btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  cursor:pointer;
+}
+.bar-btn:active{transform:scale(.98)}
+.bar-btn[disabled]{opacity:.5}
+
+.wrap{
+  max-width:640px;margin:0 auto;
+  padding:20px 16px calc(40px + env(safe-area-inset-bottom));
+}
+
+.head{margin:6px 0 18px}
+.title{
+  margin:0;font-family:var(--display);font-weight:400;
+  font-size:26px;line-height:1.35;letter-spacing:-.02em;
+}
+.sub{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--ink2)}
+
+/* الكروت */
+.cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.card{
+  display:flex;flex-direction:column;gap:2px;
+  padding:12px 10px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  text-align:center;
+}
+.card-k{font-size:11.5px;line-height:1.5;font-weight:600;color:var(--ink2)}
+.card-v{
+  font-family:var(--display);
+  font-size:30px;line-height:1.2;font-weight:400;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;
+}
+.card:first-child .card-v{color:var(--teal)}
+
+.note{
+  margin:12px 0 0;padding:10px 12px;border-radius:12px;
+  background:#fff6e8;border:1px solid #f0dcc0;
+  font-size:12.5px;line-height:1.6;color:#7a5a2a;
+}
+
+/* الأقسام */
+.panel{
+  margin:18px 0 0;padding:16px 14px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+}
+.panel-h{
+  margin:0 0 12px;font-family:var(--display);font-weight:400;
+  font-size:19px;line-height:1.4;
+}
+
+/* الرسم */
+.chart{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px;align-items:end;
+  height:150px;
+  padding-top:6px;
+}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;min-width:0}
+.col-v{font-size:11px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.col-bar{
+  width:100%;max-width:34px;
+  border-radius:7px 7px 3px 3px;
+  background:linear-gradient(180deg,var(--teal),#6aa79d);
+  min-height:4px;
+  transition:height .25s ease;
+}
+.col.is-zero .col-bar{background:var(--line);min-height:4px}
+.col.is-today .col-bar{background:linear-gradient(180deg,#c9443f,#d76b5f)}
+.col-d{font-size:10.5px;line-height:1.4;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* الصفوف */
+.rows{display:flex;flex-direction:column}
+.row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--line);
+}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row-t{
+  font-size:13.5px;line-height:1.55;min-width:0;
+  display:flex;flex-direction:column;gap:1px;
+}
+.row-sub{font-size:11.5px;color:var(--ink3)}
+.row-n{
+  flex:none;font-size:14px;font-weight:700;color:var(--teal);
+  font-variant-numeric:tabular-nums;
+}
+.row.is-home .row-n{color:var(--ink)}
+.empty{margin:0;padding:6px 0;font-size:13px;color:var(--ink3)}
+.group-k{
+  margin:14px 0 2px;font-size:11.5px;font-weight:700;color:var(--teal);
+  letter-spacing:.01em;
+}
+.group-k:first-child{margin-top:0}
+
+.foot{
+  margin:22px 0 0;text-align:center;
+  font-size:11.5px;line-height:1.7;color:var(--ink3);
+}
+
+@media(min-width:560px){
+  .wrap{padding-top:26px}
+  .title{font-size:30px}
+  .card-v{font-size:36px}
+  .chart{height:180px}
+}
