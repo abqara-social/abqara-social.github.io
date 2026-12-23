@@ -1,13 +1,12 @@
 /* إحصائيات منصة العباقرة في الدراسات الاجتماعية
-   الأرقام بتتقرأ من عدّاد GoatCounter مباشرة وقت فتح الصفحة.
-   التوكن اللي تحت صلاحيته الوحيدة: قراءة إحصائيات موقع abqara.goatcounter.com
-   (مفيش كتابة، مفيش تعديل، مفيش أي بيانات عن الطلاب). لو احتاج تغييره،
-   اعمله من GoatCounter → API وبدّله هنا في السطر اللي بعده. */
+   الصفحة دي مابتكلّمش GoatCounter من المتصفح، ومفيهاش أي مفتاح ولا سر.
+   الأرقام بتتقرأ من ملف stats.json اللي بيتولّد من برّه (GitHub Actions)
+   بمفتاح محفوظ في إعدادات الريبو كـ Secret، ومش موجود في أي ملف عام.
+   لو الأرقام وقفت، شوف الـ workflow اللي اسمه «تحديث إحصائيات المنصة». */
 (function () {
   'use strict';
 
-  var SITE = 'https://abqara.goatcounter.com';
-  var TOKEN = '1l7wd6o1qq9ryy2qffq994892el1spd8ldq90hl41q852895u';
+  var STATS_URL = './stats.json';
   var TZ = 'Africa/Cairo';
   var CACHE_KEY = 'abqara-stats-v1';
 
@@ -100,54 +99,30 @@
     } catch (e) { return ''; }
   }
 
-  function sleep(ms) {
-    return new Promise(function (res) { setTimeout(res, ms); });
-  }
-
-  function api(path, params, tries) {
-    tries = tries || 0;
-    var qs = Object.keys(params).map(function (k) {
-      return k + '=' + encodeURIComponent(params[k]);
-    }).join('&');
-    function retry() {
-      return sleep(900 * (tries + 1)).then(function () { return api(path, params, tries + 1); });
-    }
-    return fetch(SITE + path + '?' + qs, {
-      headers: { 'Authorization': 'Bearer ' + TOKEN }
-    }).then(function (r) {
-      // العدّاد بيحدد عدد الطلبات في الثانية، فبنستنى ونعيد لو رجّع 429
-      if (r.status === 429 && tries < 4) return retry();
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).catch(function (e) {
-      if (tries < 2) return retry();
-      throw e;
-    });
-  }
-
   /* ---------- قراءة الأرقام ---------- */
 
+  // الأرقام جاهزة في stats.json (بيتولّد من برّه كل شوية)، والصفحة بتقراه بس.
   function load() {
-    var now = new Date();
-    var today = localYMD(now);
-    var end = isoZ(now);
-    var start30 = isoZ(localMidnightUTC(addDays(today, -29)));
-    var dates = [];
-    for (var i = 6; i >= 0; i--) dates.push(addDays(today, -i));
-
-    var out = { at: now.getTime(), todayYMD: today, dates: dates };
-
-    // طلبين بس: الإجماليات (٣٠ يوم بالتفصيل اليومي) + قايمة الصفحات.
-    // بينهم فاصل، عشان حد الطلبات في العدّاد (٤ في الثانية).
-    return api('/api/v0/stats/total', { start: start30, end: end })
+    return fetch(STATS_URL + '?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) {
-        out.month = Number(r.total) || 0;
-        out.weekStats = r.stats || [];
-        return sleep(1300).then(function () {
-          return api('/api/v0/stats/hits', { start: start30, end: end, limit: 100 });
-        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
       })
-      .then(function (r) { out.hits = r.hits || []; return out; });
+      .then(function (s) {
+        var days = s.days || [];
+        var daily = s.daily || {};
+        var totals = s.totals || {};
+        return {
+          at: Date.parse(s.generated_at) || Date.now(),
+          todayYMD: s.today_ymd || days[days.length - 1] || localYMD(new Date()),
+          dates: days,
+          month: Number(totals.month) || 0,
+          weekStats: days.map(function (d) {
+            return { day: d, hourly: [Number(daily[d]) || 0] };
+          }),
+          hits: s.hits || []
+        };
+      });
   }
 
   function buildModel(raw) {
@@ -327,12 +302,15 @@
     renderVideos(m);
 
     var when = timeLabel(new Date(m.at));
-    el.foot.textContent = (stale ? 'دي آخر أرقام محفوظة من ' : 'آخر تحديث: ') + when +
+    el.foot.textContent = (stale ? 'دي آخر أرقام محفوظة من ' : 'آخر تحديث للأرقام: ') + when +
       ' — الأرقام من عدّاد الزيارات، ومفيش أي بيانات عن الطلاب.';
 
     if (stale) {
       el.note.hidden = false;
-      el.note.textContent = 'العدّاد مش راضي يرد دلوقتي، فالصفحة بتعرض آخر أرقام اتقرت. جرّب زرار «حدّث الأرقام».';
+      el.note.textContent = 'مش قادر أقرا ملف الأرقام دلوقتي، فالصفحة بتعرض آخر نسخة محفوظة على الجهاز. جرّب زرار «حدّث الأرقام».';
+    } else if (m.at && (Date.now() - m.at) > 36 * 60 * 60 * 1000) {
+      el.note.hidden = false;
+      el.note.textContent = 'الأرقام دي آخر تحديث محفوظ من ' + when + '، والتحديث التلقائي بيتأخر ساعات أحيانًا.';
     } else {
       el.note.hidden = true;
     }
