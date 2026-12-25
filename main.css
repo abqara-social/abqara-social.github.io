@@ -41,3 +41,9 @@
 .tile-icon svg{width:31px;height:31px}
 .tile-label{font-size:14px;line-height:20px}
 }
+
+/* كارت ملفات PDF (النماذج الاسترشادية) */
+.vid-kind.is-file{background:#7a1f2b;color:#fff}
+.vid-file-meta{margin:0;font-size:12px;line-height:18px;font-weight:600;color:var(--ds-teal)}
+.vid-file-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.vid-file-actions .file-button{margin-top:0;align-self:auto}
