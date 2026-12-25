@@ -165,8 +165,7 @@ body=F.length===0?emp:sec("ملفات للتحميل","ملفات PDF جاهزة
 (0,Au.jsx)("p",{className:"vid-quiz-desc",children:A.note}),
 (0,Au.jsx)("p",{className:"vid-file-meta",children:A.meta}),
 (0,Au.jsxs)("div",{className:"vid-file-actions",children:[
-(0,Au.jsx)(Y5,{href:A.url,variant:"primary",compact:!0,children:"حمّل الملف"}),
-(0,Au.jsx)(Y5,{href:A.url,variant:"ghost",compact:!0,children:"اتفرج عليه في المتصفح"})]})]},A.id)))
+(0,Au.jsx)(Y5,{href:A.url,variant:"primary",compact:!0,children:"حمّل الملف"})]})]},A.id)))
 }else{
 body=S.R.length===0?emp:sec("\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0634\u0648\u0627\u0626\u064a\u0629","\u0623\u0633\u0626\u0644\u0629 \u0639\u0634\u0648\u0627\u0626\u064a\u0629 \u0645\u0646 \u0645\u0646\u0647\u062c \u0627\u0644\u0635\u0641\u060c \u0648\u062a\u0631\u062a\u064a\u0628\u0647\u0627 \u0628\u064a\u062a\u063a\u064a\u0631 \u0643\u0644 \u0645\u0631\u0629.",S.R.map(A=>(0,Au.jsx)(Qz,{q:A},A.id)));
 }
