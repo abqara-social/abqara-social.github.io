@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:15:24.848Z",
+  "generated_at": "2026-12-25T15:58:32.119Z",
   "timezone": "Africa/Cairo",
   "today_ymd": "2026-12-25",
   "days": [
@@ -18,12 +18,12 @@
     "2026-12-22": 16,
     "2026-12-23": 43,
     "2026-12-24": 87,
-    "2026-12-25": 71
+    "2026-12-25": 74
   },
   "totals": {
-    "today": 71,
-    "week": 217,
-    "month": 217
+    "today": 74,
+    "week": 220,
+    "month": 220
   },
   "hits": [
     {
@@ -54,7 +54,7 @@
     {
       "path": "video/old-kingdom-16x9-B8K4N2QT.mp4",
       "title": "فتح فيديو",
-      "count": 9
+      "count": 10
     },
     {
       "path": "/q/g2-u1",
@@ -67,6 +67,11 @@
       "count": 6
     },
     {
+      "path": "video/ecosystems-africa-16x9-R7K3M9QZ.mp4",
+      "title": "فتح فيديو",
+      "count": 4
+    },
+    {
       "path": "/q/g2-u2",
       "title": "الحضارات القديمة في قارة آسيا وعلاقتها بمصر — تانية إعدادي",
       "count": 4
@@ -77,11 +82,6 @@
       "count": 4
     },
     {
-      "path": "video/ecosystems-africa-16x9-R7K3M9QZ.mp4",
-      "title": "فتح فيديو",
-      "count": 3
-    },
-    {
       "path": "/q/g2-u3",
       "title": "النظم البيئية في قارتي آسيا وأوروبا — تانية إعدادي",
       "count": 3
@@ -89,6 +89,11 @@
     {
       "path": "/q/g2-c2",
       "title": "اختبار شامل ٢ — تانية إعدادي",
+      "count": 3
+    },
+    {
+      "path": "video/middle-kingdom-16x9-T4BQ7M2K.mp4",
+      "title": "فتح فيديو",
       "count": 3
     },
     {
@@ -109,11 +114,6 @@
     {
       "path": "/q/g2-c6",
       "title": "اختبار شامل ٦ — تانية إعدادي",
-      "count": 2
-    },
-    {
-      "path": "video/middle-kingdom-16x9-T4BQ7M2K.mp4",
-      "title": "فتح فيديو",
       "count": 2
     },
     {
