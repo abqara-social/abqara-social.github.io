@@ -115,8 +115,22 @@
     }
   }
 
+  /* جدول «نتيجتك في كل وحدة» بياخد حجم خط أكبر عشان الأرقام العربية تبان
+     واضحة (٥ مش شبه ٠) من غير ما نلمس كود الاختبار نفسه. */
+  function markUnits() {
+    var titles = document.querySelectorAll('.file-group-title');
+    for (var i = 0; i < titles.length; i++) {
+      var t = titles[i].textContent || '';
+      if (/نتيجتك في كل وحدة|النتيجة حسب الدرس/.test(t)) {
+        var sec = titles[i].closest ? titles[i].closest('.file-group') : null;
+        if (sec) sec.classList.add('bg-units');
+      }
+    }
+  }
+
   function scan() {
     keepAfterCert();
+    markUnits();
     var res = document.querySelector('.qz-result');
     var qEl = document.querySelector('.qz-question');
 

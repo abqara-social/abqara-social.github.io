@@ -202,3 +202,8 @@
 .eng-fb-title { display: inline-flex; align-items: center; gap: 6px; }
 .eng-btn .eng-svg, .eng-streak .eng-svg, .eng-chip .eng-svg, .bg-item .eng-svg, .gm-end-line .eng-svg { vertical-align: -3px; }
 .ach-ico .eng-svg { width: 22px; height: 22px; }
+
+/* جدول نتيجة كل وحدة/درس في صفحة النتيجة: أرقام أوضح */
+.bg-units .file-row { padding: 12px 0; }
+.bg-units .file-row-name { font-size: 15px; }
+.bg-units .file-row-value { font-size: 20px; font-weight: 700; color: var(--eng-ink, #4d3533); }
