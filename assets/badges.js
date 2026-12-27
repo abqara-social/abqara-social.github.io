@@ -123,7 +123,16 @@
       var t = titles[i].textContent || '';
       if (/نتيجتك في كل وحدة|النتيجة حسب الدرس/.test(t)) {
         var sec = titles[i].closest ? titles[i].closest('.file-group') : null;
-        if (sec) sec.classList.add('bg-units');
+        if (!sec) continue;
+        sec.classList.add('bg-units');
+        var rows = sec.querySelectorAll('.file-row');
+        for (var r = 0; r < rows.length; r++) {
+          var v = rows[r].querySelector('.file-row-value');
+          if (!v || v.getAttribute('data-bgfull') !== null) continue;
+          var nums = (v.textContent || '').match(/[\u0660-\u0669]+/g) || [];
+          var full = nums.length >= 2 && nums[0] === nums[1] && nums[0] !== '\u0660';
+          v.setAttribute('data-bgfull', full ? '1' : '0');
+        }
       }
     }
   }

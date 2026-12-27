@@ -206,4 +206,5 @@
 /* جدول نتيجة كل وحدة/درس في صفحة النتيجة: أرقام أوضح */
 .bg-units .file-row { padding: 12px 0; }
 .bg-units .file-row-name { font-size: 15px; }
-.bg-units .file-row-value { font-size: 20px; font-weight: 700; color: var(--eng-ink, #4d3533); }
+.bg-units .file-row-value { font-size: 24px; font-weight: 800; color: var(--eng-ink, #4d3533); letter-spacing: .5px; }
+.bg-units .file-row-value[data-bgfull="1"]::after { content: " \2713"; color: #2e7d32; font-weight: 700; font-size: 20px; }
