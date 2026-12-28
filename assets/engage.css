@@ -159,7 +159,7 @@
 .gm-panel { margin: 0; padding: 14px; border: 1px solid var(--eng-line); border-radius: 16px; background: var(--eng-soft); }
 .gm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
 .gm-score { font-size: 15px; font-weight: 700; }
-.gm-time { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--eng-teal); }
+.gm-time { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 800; letter-spacing: .4px; color: var(--eng-teal); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .gm-time.is-low { color: var(--eng-red); }
 .gm-progress { height: 6px; border-radius: 999px; background: var(--eng-page); overflow: hidden; margin: 0 0 14px; }
 .gm-progress > span { display: block; height: 100%; width: 0; background: var(--eng-teal); transition: width .2s; }

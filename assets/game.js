@@ -113,10 +113,12 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* التايمر بأرقام لاتينية: الرقم ٥ العربي في الخط ده بيتقري زي ٠،
+     فكان الطالب يشوف ٠:٥٩ ويحسبها ٩ ثواني. الباقي كله بيفضل عربي. */
   function clock(s) {
     s = Math.max(0, Math.ceil(s));
     var m = Math.floor(s / 60), r = s % 60;
-    return ar(m) + ':' + ar(r < 10 ? '0' + r : r);
+    return m + ':' + (r < 10 ? '0' + r : r);
   }
 
   function gradesScreen() {
