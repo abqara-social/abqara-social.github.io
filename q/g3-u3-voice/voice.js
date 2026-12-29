@@ -55,6 +55,55 @@
     }
   };
 
+  /* مشغّل واحد لكل الصفحة: ملفات mp3 مسجّلة بصوت مدرّس.
+     لو ملف فشل يتحمّل، بنرجع للتوليد من المتصفح (TTS) كخطة بديلة. */
+  var Voice = {
+    el: null,
+    muted: false,
+    praiseIdx: 0,
+    init: function () {
+      if (this.el) return;
+      try {
+        this.el = new Audio();
+        this.el.preload = "auto";
+        this.el.setAttribute("playsinline", "");
+      } catch (e) { this.el = null; }
+    },
+    warm: function (names) {
+      for (var i = 0; i < names.length; i++) {
+        try { fetch("audio/" + names[i] + ".mp3", { cache: "force-cache" }).catch(function () {}); } catch (e) {}
+      }
+    },
+    stop: function () {
+      if (this.el) { try { this.el.pause(); } catch (e) {} }
+      Speech.cancel();
+    },
+    play: function (name, fallbackParts, then) {
+      if (this.muted) { if (then) then(); return; }
+      this.init();
+      if (!this.el) { if (fallbackParts) Speech.say(fallbackParts); if (then) then(); return; }
+      var el = this.el, fell = false;
+      function fallback() {
+        if (fell) return;
+        fell = true;
+        if (fallbackParts) Speech.say(fallbackParts);
+        if (then) then();
+      }
+      try { el.pause(); } catch (e) {}
+      el.onerror = fallback;
+      el.onended = function () { if (then) then(); };
+      el.src = "audio/" + name + ".mp3";
+      try { el.currentTime = 0; } catch (e) {}
+      var p = el.play();
+      if (p && p.catch) p.catch(fallback);
+    },
+    nextPraise: function () {
+      this.praiseIdx = (this.praiseIdx % 3) + 1;
+      return "praise" + this.praiseIdx;
+    }
+  };
+  window.__abqaraVoice = Voice;
+
   var Speech = {
     ok: false,
     voice: null,
@@ -104,18 +153,6 @@
 
   Speech.init();
 
-  /* بعض المتصفحات بتجيب قايمة الأصوات بعد لحظة من تحميل الصفحة،
-     فبنحدّث كلام صفحة البداية لو الصوت العربي ظهر بعد كده. */
-  Speech.onready = function () {
-    var note = document.getElementById("qz-start-audio");
-    var title = document.getElementById("qz-start-audio-title");
-    if (!note) return;
-    note.textContent = Speech.ok
-      ? "كل سؤال بيتقرأ لوحده لما يظهر، وفيه زرار «اسمع السؤال تاني» وزرار «كتم الصوت»."
-      : "الاختبار شغال عادي بالكتابة، بس مفيش قراءة للأسئلة. لو عايز تسمعها، افتح الصفحة من متصفح تاني زي كروم على أندرويد أو سفاري على الآيفون، أو نزّل صوت اللغة العربية من إعدادات الجهاز.";
-    if (title) title.textContent = Speech.ok ? "الصوت العربي متاح على الجهاز ده" : "الجهاز ده مفيهوش صوت عربي";
-  };
-
   var PRAISE = ["برافو يا بطل!", "عاش يا وحش!", "إجابة صح!", "ممتاز!", "عبقري!", "تمام كده!", "شاطر!", "جبتها صح!"];
   var TRY_AGAIN = ["قربت خالص… جرّب تاني", "مش دقيق أوي، فكر تاني وجرّب", "محاولة تانية، إنت قادر", "شوف الاختيارات تاني وجرّب"];
   var AFTER_WRONG = ["المهم إنك حاولت، وشوف السبب ده كويس", "خيرها في غيرها، اقرا السبب وكمّل", "دي نقطة تذاكرها، بص على السبب"];
@@ -147,12 +184,11 @@
 
   function audioStateText() {
     if (state.muted) return "الصوت مكتوم. اضغط «تشغيل الصوت» عشان تسمع الأسئلة.";
-    if (Speech.ok) return "الصوت العربي شغال على الجهاز ده، والسؤال بيتقرأ لوحده مع كل سؤال جديد.";
-    return "الجهاز ده مفيهوش صوت عربي، فالأسئلة مش هتتقرأ — الاختبار شغال عادي وكل حاجة مكتوبة على الشاشة.";
+    return "الصوت مسجّل وبيشتغل على أي جهاز، والسؤال بيتقرأ لوحده مع كل سؤال جديد.";
   }
 
   function audioBar() {
-    var speakDisabled = (!Speech.ok || state.muted) ? " disabled" : "";
+    var speakDisabled = state.muted ? " disabled" : "";
     var muteLabel = state.muted ? "تشغيل الصوت" : "كتم الصوت";
     return '<div class="qz-audio-bar">' +
       '<button class="qz-audio-btn" id="qz-replay" type="button"' + speakDisabled + '>' +
@@ -172,7 +208,8 @@
     if (mute) mute.addEventListener("click", function () {
       state.muted = !state.muted;
       Speech.muted = state.muted;
-      if (state.muted) Speech.cancel();
+      Voice.muted = state.muted;
+      if (state.muted) Voice.stop();
       mute.className = "qz-audio-btn" + (state.muted ? "" : " is-on");
       mute.setAttribute("aria-pressed", state.muted ? "true" : "false");
       mute.querySelector("span").textContent = state.muted ? "تشغيل الصوت" : "كتم الصوت";
@@ -185,11 +222,11 @@
   }
 
   function readAloud(qText, options) {
-    if (!Speech.ok || state.muted) return;
+    if (state.muted) return;
     var letters = ["أ", "ب", "ج", "د"];
     var parts = [qText];
     options.forEach(function (o, k) { parts.push("الاختيار " + letters[k] + ": " + o.t); });
-    Speech.say(parts);
+    Voice.play("q" + (state.qi + 1), parts);
   }
 
   /* ---------------- البداية ---------------- */
@@ -208,9 +245,9 @@
     card.appendChild(g);
 
     card.appendChild(el('<section class="file-group"><div class="file-group-head"><h2 class="file-group-title">الصوت</h2><span class="file-group-label">اقرا قبل ما تبدأ</span></div>' +
-      '<div class="file-callout"><p class="file-callout-title" id="qz-start-audio-title">' + (Speech.ok ? "الصوت العربي متاح على الجهاز ده" : "الجهاز ده مفيهوش صوت عربي") + '</p>' +
-      '<p class="file-paragraph" id="qz-start-audio">' + esc(Speech.ok ? "كل سؤال بيتقرأ لوحده لما يظهر، وفيه زرار «اسمع السؤال تاني» وزرار «كتم الصوت»." : "الاختبار شغال عادي بالكتابة، بس مفيش قراءة للأسئلة. لو عايز تسمعها، افتح الصفحة من متصفح تاني زي كروم على أندرويد أو سفاري على الآيفون، أو نزّل صوت اللغة العربية من إعدادات الجهاز.") + '</p></div>' +
-      '<p class="qz-hint">مؤثرات الصوت (نغمة الصح وكلمة التشجيع) شغالة على كل الأجهزة.</p></section>'));
+      '<div class="file-callout"><p class="file-callout-title" id="qz-start-audio-title">الأسئلة بصوت مسجّل — بيشتغل على أي جهاز</p>' +
+      '<p class="file-paragraph" id="qz-start-audio">كل سؤال بيتقرأ من ملف صوت جاهز بمجرد ما يظهر، وفيه زرار «اسمع السؤال تاني» وزرار «كتم الصوت». ملفات الصوت بتتحمّل أول ما تبدأ، فمحتاجة نت شغال أول مرة بس.</p></div>' +
+      '<p class="qz-hint">لو ملف صوت مش اتحمّل، الصفحة بترجع تقرا السؤال بصوت الجهاز لو متاح، وإلا الاختبار بيكمل عادي.</p></section>'));
 
     var n = el('<section class="file-group"><div class="file-group-head"><h2 class="file-group-title">قبل ما تبدأ</h2><span class="file-group-label">اسم الطالب</span></div>' +
       '<div class="qz-name"><label class="qz-name-label" for="qz-name">اكتب اسمك زي ما هو في الفصل</label>' +
@@ -241,14 +278,17 @@
     function go() {
       state.name = input.value.trim();
       Sound.get();
+      Voice.init();
+      Voice.warm(["intro", "again", "finish", "praise1", "praise2", "praise3",
+        "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"]);
       prepare();
-      question();
+      question(true);
     }
     window.scrollTo(0, 0);
   }
 
   /* ---------------- السؤال ---------------- */
-  function question() {
+  function question(first) {
     var q = state.qs[state.qi];
     var total = state.qs.length;
     var right = state.answers.filter(function (a) { return a.ok; }).length;
@@ -281,7 +321,14 @@
     });
 
     wireAudio(q.q, q._opts);
-    readAloud(q.q, q._opts);
+    if (first) {
+      var started = false;
+      function startQuestion() { if (started || state.muted) return; started = true; readAloud(q.q, q._opts); }
+      Voice.play("intro", null, startQuestion);
+      setTimeout(startQuestion, 11000);
+    } else {
+      readAloud(q.q, q._opts);
+    }
     window.scrollTo(0, 0);
   }
 
@@ -295,11 +342,10 @@
       btn.classList.remove("is-muted");
       btn.classList.add("is-correct");
       btn.querySelector(".qz-mark").textContent = "صح";
-      Sound.right();
+      Voice.play(Voice.nextPraise());
       var word = pick(PRAISE, state.qi + state.tries);
       var first = state.tries === 1;
       state.answers.push({ ok: true, q: q, pick: o.i, firstTry: first });
-      Speech.say([word]);
       reveal(host, actionRow, {
         praise: word,
         verdict: "إجابة صحيحة" + (first ? "" : " — من المحاولة التانية"),
@@ -311,7 +357,7 @@
 
     /* غلط أول مرة: تشجيع على المحاولة التانية من غير صوت سلبي */
     if (state.tries === 1) {
-      Sound.soft();
+      Voice.play("again", null);
       btn.disabled = true;
       btn.classList.add("is-tried", "is-wrong");
       btn.querySelector(".qz-mark").textContent = "جرّب غيرها";
@@ -335,7 +381,6 @@
     Sound.soft();
     state.answers.push({ ok: false, q: q, pick: o.i, firstTry: false });
     var soft = pick(AFTER_WRONG, state.qi);
-    Speech.say([soft]);
     reveal(host, actionRow, {
       praise: null,
       verdict: soft,
@@ -410,11 +455,7 @@
       '<div class="qz-actions"><button class="qz-btn" id="qz-again" type="button">اعيد الاختبار من الأول</button></div></div></section>'));
     card.appendChild(el('<p class="file-closing">' + esc(D.closing || "") + '</p>'));
     card.querySelector("#qz-again").addEventListener("click", function () { prepare(); question(); });
-    Sound.win();
-    if (Speech.ok && !state.muted) {
-      var line = pct >= 85 ? "مبروك يا " + state.name + "، نتيجة ممتازة" : pct >= 50 ? "شغل كويس يا " + state.name + "، كمّل وذاكر اللي غلطت فيه" : "متزعلش يا " + state.name + "، راجع الوحدة وارجع جرب تاني";
-      Speech.say([line]);
-    }
+    Voice.play("finish");
     window.scrollTo(0, 0);
   }
 
