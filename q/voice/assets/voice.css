@@ -1,6 +1,6 @@
-/* أنماط الاختبار الصوتي — العباقرة في الدراسات الاجتماعية
-   بتستخدم نفس متغيرات وأصناف quiz.css، وبتضيف بس شريط الصوت
-   وكلمة التشجيع اللي بتطلع على الشاشة. */
+/* القالب الصوتي المشترك — العباقرة في الدراسات الاجتماعية
+   نفس أصناف quiz.css، وبيضيف بس شريط الصوت وكلمة التشجيع.
+   الاختبارات كلها بتستخدم الملف ده، فمفيش حاجة تتكرر. */
 
 .qz-audio-bar {
   display: flex;
@@ -38,9 +38,7 @@
   line-height: 1.6;
   color: var(--ds-ink-2);
 }
-.qz-audio-state.is-warn { color: var(--ds-ink-2); }
 
-/* كلمة التشجيع اللي بتطلع مع الإجابة الصح */
 .qz-praise {
   display: flex;
   align-items: center;
@@ -65,9 +63,7 @@
   font-size: 19px;
   line-height: 1;
 }
-.qz-feedback.is-soft {
-  border-inline-start-color: var(--ds-ink-4);
-}
+.qz-feedback.is-soft { border-inline-start-color: var(--ds-ink-4); }
 .qz-feedback.is-soft .qz-verdict { color: var(--ds-ink); }
 .qz-tryagain {
   margin: 0;
@@ -76,12 +72,16 @@
   color: var(--ds-ink-2);
 }
 .qz-option.is-tried { border-style: dashed; }
-.qz-option.is-tried .qz-letter { color: var(--ds-ink-3); }
-.qz-try-count {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--ds-ink-3);
+.qz-option.is-tried .qz-option-text { color: var(--ds-ink-2); }
+.qz-loading {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ds-ink-2);
 }
+.qz-loading-error { color: var(--ds-red); }
 
 @media (min-width: 1024px) {
   .file-card .qz-audio-bar { gap: 14px; padding: 12px 16px; }

@@ -1,9 +1,10 @@
-/* الاختبار الصوتي — العباقرة في الدراسات الاجتماعية
+/* القالب الصوتي المشترك — العباقرة في الدراسات الاجتماعية
+   كل اختبار صوتي = صفحة صغيرة + data.json + فولدر audio.
    السؤال والاختيارات بيتقروا بصوت عربي من متصفح الطالب (Web Speech API).
    لو الجهاز مفيهوش صوت عربي، الاختبار شغال عادي من غير قراءة،
    ومؤثرات الصوت (صح/غلط/تشجيع) شغالة دايمًا لأنها متولدة في الصفحة نفسها. */
 (function () {
-  var D = JSON.parse(document.getElementById("qd").textContent);
+  var D = null;
   var app = document.getElementById("app");
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return AR[+c]; }); }
@@ -69,9 +70,12 @@
         this.el.setAttribute("playsinline", "");
       } catch (e) { this.el = null; }
     },
-    warm: function (names) {
+    base: function () { return (D && D.audio ? D.audio : "./audio/"); },
+    shared: function () { return (D && D.audioShared ? D.audioShared : "/q/voice/audio/"); },
+    warm: function (names, base) {
+      base = base || this.base();
       for (var i = 0; i < names.length; i++) {
-        try { fetch("audio/" + names[i] + ".mp3", { cache: "force-cache" }).catch(function () {}); } catch (e) {}
+        try { fetch(base + names[i] + ".mp3", { cache: "force-cache" }).catch(function () {}); } catch (e) {}
       }
     },
     stop: function () {
@@ -82,20 +86,27 @@
       if (this.muted) { if (then) then(); return; }
       this.init();
       if (!this.el) { if (fallbackParts) Speech.say(fallbackParts); if (then) then(); return; }
-      var el = this.el, fell = false;
-      function fallback() {
-        if (fell) return;
-        fell = true;
+      var el = this.el, stage = 0;
+      var base = this.base(), shared = this.shared();
+      function fail() {
+        if (stage === 0 && shared && shared !== base) { stage = 1; start(shared + name + ".mp3"); return; }
+        if (stage >= 2) return;
+        stage = 2;
+        var st = document.getElementById("qz-audio-state");
+        if (st) st.textContent = "الصوت المسجّل مش متاح للاختبار ده لسه — الصفحة بتحاول تقرا بصوت الجهاز، والاختبار شغال عادي.";
         if (fallbackParts) Speech.say(fallbackParts);
         if (then) then();
       }
-      try { el.pause(); } catch (e) {}
-      el.onerror = fallback;
-      el.onended = function () { if (then) then(); };
-      el.src = "audio/" + name + ".mp3";
-      try { el.currentTime = 0; } catch (e) {}
-      var p = el.play();
-      if (p && p.catch) p.catch(fallback);
+      function start(src) {
+        try { el.pause(); } catch (e) {}
+        el.onerror = fail;
+        el.onended = function () { if (then) then(); };
+        el.src = src;
+        try { el.currentTime = 0; } catch (e) {}
+        var p = el.play();
+        if (p && p.catch) p.catch(fail);
+      }
+      start(base + name + ".mp3");
     },
     nextPraise: function () {
       this.praiseIdx = (this.praiseIdx % 3) + 1;
@@ -279,8 +290,8 @@
       state.name = input.value.trim();
       Sound.get();
       Voice.init();
-      Voice.warm(["intro", "again", "finish", "praise1", "praise2", "praise3",
-        "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"]);
+      Voice.warm(["intro", "again", "finish", "praise1", "praise2", "praise3"], Voice.shared());
+      Voice.warm(["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"], Voice.base());
       prepare();
       question(true);
     }
@@ -459,5 +470,15 @@
     window.scrollTo(0, 0);
   }
 
-  start();
+  function loadData(done, fail) {
+    var src = (window.__VOICE_DATA__ || "./data.json");
+    fetch(src, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) { D = d; done(); })
+      .catch(fail);
+  }
+
+  loadData(start, function () {
+    app.innerHTML = '<div class="qz-loading qz-loading-error">مش قادر أحمّل أسئلة الاختبار. اتأكد من الاتصال وجرّب تحديث الصفحة.</div>';
+  });
 })();
