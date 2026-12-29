@@ -70,7 +70,17 @@
         this.el.setAttribute("playsinline", "");
       } catch (e) { this.el = null; }
     },
+    genericBase: null,
     base: function () { return (D && D.audio ? D.audio : "./audio/"); },
+    resolveGeneric: function () {
+      var self = this, base = this.base(), shared = this.shared();
+      this.genericBase = shared;
+      try {
+        fetch(base + "intro.mp3", { cache: "force-cache" })
+          .then(function (r) { self.genericBase = r.ok ? base : shared; })
+          .catch(function () { self.genericBase = shared; });
+      } catch (e) { this.genericBase = shared; }
+    },
     shared: function () { return (D && D.audioShared ? D.audioShared : "/q/voice/audio/"); },
     warm: function (names, base) {
       base = base || this.base();
@@ -87,9 +97,9 @@
       this.init();
       if (!this.el) { if (fallbackParts) Speech.say(fallbackParts); if (then) then(); return; }
       var el = this.el, stage = 0;
-      var base = this.base(), shared = this.shared();
+      var generic = /^(intro|praise1|praise2|praise3|again|finish)$/.test(name);
+      var src = (generic ? (this.genericBase || this.shared()) : this.base()) + name + ".mp3";
       function fail() {
-        if (stage === 0 && shared && shared !== base) { stage = 1; start(shared + name + ".mp3"); return; }
         if (stage >= 2) return;
         stage = 2;
         var st = document.getElementById("qz-audio-state");
@@ -106,7 +116,7 @@
         var p = el.play();
         if (p && p.catch) p.catch(fail);
       }
-      start(base + name + ".mp3");
+      start(src);
     },
     nextPraise: function () {
       this.praiseIdx = (this.praiseIdx % 3) + 1;
@@ -290,7 +300,9 @@
       state.name = input.value.trim();
       Sound.get();
       Voice.init();
+      Voice.resolveGeneric();
       Voice.warm(["intro", "again", "finish", "praise1", "praise2", "praise3"], Voice.shared());
+      Voice.warm(["intro", "again", "finish", "praise1", "praise2", "praise3"], Voice.base());
       Voice.warm(["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"], Voice.base());
       prepare();
       question(true);
