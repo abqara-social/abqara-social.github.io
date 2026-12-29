@@ -216,7 +216,7 @@
       var st = app.querySelector("#qz-audio-state");
       if (st) st.textContent = audioStateText();
       var rp = app.querySelector("#qz-replay");
-      if (rp) rp.disabled = (state.muted || !Speech.ok);
+      if (rp) rp.disabled = state.muted;
       if (!state.muted) readAloud(questionText, options);
     });
   }
