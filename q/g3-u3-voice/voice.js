@@ -314,7 +314,7 @@
     stage.appendChild(actionRow);
 
     q._opts.forEach(function (o, k) {
-      var b = el('<button class="qz-option" type="button"><span class="qz-letter">' + ["أ", "ب", "ج", "د"][k] + '</span><span class="qz-option-text">' + esc(o.t) + '</span><span class="qz-mark"></span></button>');
+      var b = el('<button class="qz-option" type="button"><span class="qz-option-text">' + esc(o.t) + '</span><span class="qz-mark"></span></button>');
       b.dataset.i = o.i;
       b.addEventListener("click", function () { answer(q, o, b, box, feedbackHost, actionRow); });
       box.appendChild(b);
