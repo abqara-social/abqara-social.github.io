@@ -259,6 +259,7 @@
       (bonus ? ' · بونص وقت: +' + ar(bonus) : '') + '</p>' +
       '<p class="gm-end-title" style="margin-top:8px">نقطك: ' + ar(total) + '</p>' +
       '<p class="gm-end-line">أحسن نتيجة ليك في ' + esc(DATA[st.grade].label) + ': ' + ar(res.best) + ' نقطة.</p>' +
+      (res.points ? '<p class="gm-end-line">' + ST.svg('star', 15) + ' خدت +' + ar(res.points) + ' نقطة · رصيدك ' + ar(res.total) + (res.level ? ' (' + esc(res.level.name) + ')' : '') + '</p>' : '') +
       (res.newBadges.length ? '<p class="gm-end-line">' + ST.svg('gamepad', 15) + ' خدت شارة «بطل المطابقة»!</p>' : '') +
       '<div class="gm-actions">' +
       '<button class="eng-btn is-primary" type="button" data-act="again">العب تاني</button>' +

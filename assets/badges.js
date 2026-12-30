@@ -71,9 +71,15 @@
       html += '<p class="bg-empty">' + (hints.length ? 'فاضل لك شارة: ' + esc(hints.join(' — ')) : 'جبت كل الشارات!') + '</p>';
     }
 
+    if (r.points) {
+      var lvl = r.level ? r.level.name : '';
+      html += '<p class="eng-gain" style="margin-top:10px">' + ST.svg('star', 15) + 'خدت +' + ar(r.points) + ' نقطة' +
+        (typeof r.total === 'number' ? ' · رصيدك ' + ar(r.total) + (lvl ? ' (' + esc(lvl) + ')' : '') : '') + '</p>';
+    }
+
     var streak = ST.liveStreak(s);
     if (streak > 0) {
-      html += '<p class="bg-empty" style="margin-top:8px">' + ST.svg('flame', 14) + ' ستريك تحدي اليوم: ' + ar(streak) + (streak === 1 ? ' يوم' : ' أيام') + ' ورا بعض.</p>';
+      html += '<p class="bg-empty" style="margin-top:8px">' + ST.svg('flame', 14) + ' سلسلتك: ' + ar(streak) + (streak === 1 ? ' يوم' : ' أيام') + ' ورا بعض.</p>';
     }
     html += '<div class="eng-foot">' +
       '<a class="eng-btn is-primary" href="/achievements/">' + ST.svg('medal', 16) + 'إنجازاتي</a>' +
@@ -94,6 +100,7 @@
       pct: p.pct,
       secs: startTs ? Math.round((Date.now() - startTs) / 1000) : null,
       count: qSeen || p.total || 0,
+      correct: typeof p.score === 'number' ? p.score : null,
       maps: { total: figTotal, right: figRight },
       slug: slug
     });
@@ -101,7 +108,7 @@
     var box = document.createElement('div');
     box.className = 'bg-panel';
     box.setAttribute('dir', 'rtl');
-    box.innerHTML = panelHtml({ newOnes: res2.newBadges });
+    box.innerHTML = panelHtml({ newOnes: res2.newBadges, points: res2.points, total: res2.total, level: res2.level, streak: res2.streak });
     if (res.nextSibling) res.parentNode.insertBefore(box, res.nextSibling);
     else res.parentNode.appendChild(box);
   }

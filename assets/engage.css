@@ -2,9 +2,11 @@
    بتستخدم نفس ألوان المنصة، وبالخطوط اللي عندها، من غير أي مكتبة برة. */
 
 .eng-card,
+.eng-bar,
 .bg-panel,
 .ach-card,
-.gm-panel {
+.gm-panel,
+.ach-level {
   --eng-ink: var(--ds-ink, #4d3533);
   --eng-ink-2: var(--ds-ink-2, rgb(77 53 51 / .7));
   --eng-ink-3: var(--ds-ink-3, rgb(77 53 51 / .5));
@@ -208,3 +210,108 @@
 .bg-units .file-row-name { font-size: 15px; }
 .bg-units .file-row-value { font-size: 24px; font-weight: 800; color: var(--eng-ink, #4d3533); letter-spacing: .5px; }
 .bg-units .file-row-value[data-bgfull="1"]::after { content: " \2713"; color: #2e7d32; font-weight: 700; font-size: 20px; }
+
+/* ================= شريط التفاعل (الرئيسية + صفحة كل صف) ================= */
+.eng-bar {
+  margin: 0;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--eng-line);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--eng-teal) 12%, transparent), transparent 62%),
+    var(--eng-soft);
+}
+.eng-bar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px 9px; }
+.eng-bar-kicker { font-size: 12.5px; line-height: 18px; font-weight: 700; color: var(--eng-teal); }
+.eng-bar-hint { font-size: 11.5px; line-height: 18px; font-weight: 600; color: var(--eng-ink-3); }
+.eng-bar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.eng-bar-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 10px 6px 9px;
+  border: 1px solid var(--eng-line); border-radius: 14px;
+  background: var(--eng-white); color: var(--eng-ink);
+  font-family: inherit; text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.eng-bar-item:hover { border-color: color-mix(in srgb, var(--eng-teal) 45%, var(--eng-line)); }
+.eng-bar-item:focus-visible { outline: 2px solid var(--eng-ink); outline-offset: 2px; }
+.eng-bar-item.is-daily {
+  background: color-mix(in srgb, var(--eng-teal) 9%, #fff);
+  border-color: color-mix(in srgb, var(--eng-teal) 32%, var(--eng-line));
+}
+.eng-bar-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 11px;
+  background: color-mix(in srgb, var(--eng-teal) 13%, transparent);
+  color: var(--eng-teal);
+}
+.eng-bar-ico .eng-svg { vertical-align: 0; }
+.eng-bar-name { font-size: 12.5px; line-height: 17px; font-weight: 700; text-align: center; }
+.eng-bar-sub { font-size: 11px; line-height: 15px; color: var(--eng-ink-3); text-align: center; }
+.eng-bar-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+.eng-bar-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--eng-page); color: var(--eng-ink-2);
+  font-size: 12px; line-height: 18px; font-weight: 700;
+}
+.eng-bar-chip.is-on { background: color-mix(in srgb, var(--eng-red) 11%, transparent); color: var(--eng-red); }
+.eng-bar-chip.is-pts { background: color-mix(in srgb, var(--eng-teal) 12%, transparent); color: var(--eng-teal); }
+
+/* نسخة صفحة الصف: سطر صغير فوق الأقسام (شرايط مش بلاطات) */
+.eng-bar.is-compact { padding: 9px 10px 8px; border-radius: 16px; }
+.eng-bar.is-compact .eng-bar-head { display: none; }
+.eng-bar.is-compact .eng-bar-grid { gap: 6px; }
+.eng-bar.is-compact .eng-bar-item {
+  flex-direction: row; align-items: center; justify-content: center;
+  gap: 6px; padding: 9px 6px; border-radius: 11px;
+}
+.eng-bar.is-compact .eng-bar-ico { width: 24px; height: 24px; border-radius: 8px; }
+.eng-bar.is-compact .eng-bar-ico .eng-svg { width: 16px; height: 16px; }
+.eng-bar.is-compact .eng-bar-name { font-size: 11.5px; line-height: 15px; white-space: nowrap; }
+.eng-bar.is-compact .eng-bar-sub { display: none; }
+.eng-bar.is-compact .eng-bar-stats { margin: 8px 0 0; }
+.eng-bar.is-compact .eng-bar-chip { padding: 3px 9px; font-size: 11.5px; }
+@media (max-width: 359px) {
+  .eng-bar.is-compact .eng-bar-ico { display: none; }
+  .eng-bar.is-compact .eng-bar-name { font-size: 11px; }
+}
+
+/* النقاط اللي الطالب كسبها من تحدي اليوم */
+.eng-gain {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 10px 0 0; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--eng-teal) 34%, var(--eng-line));
+  background: color-mix(in srgb, var(--eng-teal) 13%, #fff);
+  font-size: 13px; font-weight: 700; color: var(--eng-teal);
+}
+.eng-card.is-flash { animation: eng-flash 1.3s ease; }
+@keyframes eng-flash {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--eng-teal) 45%, transparent); }
+}
+
+/* ================= مستواك في صفحة «إنجازاتي» ================= */
+.ach-level { padding: 14px; border: 1px solid var(--eng-line); border-radius: 16px; background: var(--eng-soft); }
+.ach-level-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ach-level-name { margin: 0; font-family: var(--ds-font-display, Georgia, serif); font-size: 21px; line-height: 1.4; font-weight: 400; }
+.ach-level-pts { font-size: 13px; font-weight: 700; color: var(--eng-teal); }
+.ach-level-bar { height: 8px; border-radius: 999px; background: var(--eng-page); overflow: hidden; margin: 10px 0 7px; }
+.ach-level-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--eng-teal), color-mix(in srgb, var(--eng-teal) 55%, #fff)); }
+.ach-level-next { margin: 0; font-size: 12.5px; line-height: 21px; color: var(--eng-ink-2); }
+
+@media (min-width: 620px) {
+  .eng-bar { padding: 14px 14px 12px; }
+  .eng-bar-name { font-size: 13.5px; line-height: 19px; }
+  .eng-bar-sub { font-size: 11.5px; }
+  .eng-bar-ico { width: 38px; height: 38px; border-radius: 12px; }
+  .eng-bar-item { padding: 12px 8px 11px; }
+  .eng-bar.is-compact .eng-bar-name { font-size: 13px; }
+}
+
+/* على الشاشات الكبيرة: شرايط صفحة الصف ما تتمددش بعرض الصفحة كله */
+@media (min-width: 620px) {
+  .eng-bar.is-compact .eng-bar-grid { grid-template-columns: repeat(3, minmax(0, 240px)); justify-content: center; }
+  .eng-bar.is-compact .eng-bar-item { padding: 10px 12px; }
+  .eng-bar.is-compact .eng-bar-name { font-size: 13px; }
+}
