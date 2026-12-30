@@ -189,7 +189,7 @@ return(0,Au.jsxs)("div",{className:"scr",children:[
 body,
 (0,Au.jsx)("div",{className:"scr-foot",children:back})]})}
 function St(){let[u,A]=(0,rB.useState)(null),[vw,Vw]=(0,rB.useState)({t:"pick"}),B=Np.length,
-Y=y$.filter(A=>!zr(A)).length+r5.length,Z=y$.filter(zr).length,
+Y=y$.filter(A=>!zr(A)).length+r5.length+voiceQuizzes.length,Z=y$.filter(zr).length,
 D=[B>0?Yp(B):"",GD.length>0?rp(GD.length):"",Y>0?J$(Y):"",Z>0?(Z===1?"\u0627\u062e\u062a\u0628\u0627\u0631 \u0639\u0634\u0648\u0627\u0626\u064a \u0648\u0627\u062d\u062f":Z===2?"\u0627\u062e\u062a\u0628\u0627\u0631\u0627\u0646 \u0639\u0634\u0648\u0627\u0626\u064a\u0627\u0646":Z<=10?YB(Z)+" \u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0639\u0634\u0648\u0627\u0626\u064a\u0629":YB(Z)+" \u0627\u062e\u062a\u0628\u0627\u0631\u0627\u064b \u0639\u0634\u0648\u0627\u0626\u064a\u0627\u064b"):"",pdfFiles.length>0?YB(pdfFiles.length)+" ملفات PDF للتحميل":""].filter(Boolean).join(" \u0648"),
 go=v=>{Vw(v);try{window.scrollTo(0,0)}catch(e){}};
 return(0,R.jsxs)(dt,{lang:"ar",dir:"rtl",children:[
