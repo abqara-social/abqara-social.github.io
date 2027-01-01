@@ -1,0 +1,58 @@
+/* صفحات كورس «مراجعة الترم الأول — تالتة إعدادي» — بتكمل على main.css */
+.course .course-hero{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+.course .course-hero>div{min-width:0}
+.course .course-photo{flex:none;width:78px;height:78px;border-radius:20px;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 1px #4d35331f}
+.course .course-kicker{margin:0 0 4px;font-size:12px;line-height:18px;font-weight:600;color:var(--ds-teal)}
+.course .file-title{font-size:25px}
+@media(min-width:700px){.course .course-photo{width:96px;height:96px;border-radius:24px}.course .file-title{font-size:31px}}
+
+.course .price-box{margin:22px 0 0;padding:18px;border:1px solid var(--ds-hairline);border-radius:18px;background:var(--ds-background-2);text-align:center}
+.course .price-line{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:0}
+.course .price-num{font-size:44px;line-height:1.1;font-weight:700;color:var(--ds-ink)}
+.course .price-cur{font-size:18px;font-weight:700;color:var(--ds-ink-2)}
+.course .price-note{margin:6px 0 0;font-size:13px;line-height:20px;color:var(--ds-ink-2)}
+.course .price-box .file-button{margin-top:14px;width:100%}
+
+.course .course-card{margin:0 0 12px;padding:14px 16px;border:1px solid var(--ds-hairline);border-radius:16px;background:var(--ds-background-1)}
+.course .course-card h3{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:700;color:var(--ds-ink)}
+.course .course-card p{margin:0;font-size:14px;line-height:24px;color:var(--ds-ink-2)}
+.course .course-card .tag{display:inline-block;margin:0 0 8px;padding:1px 9px;border-radius:999px;font-size:11px;line-height:19px;font-weight:700;background:color-mix(in srgb,var(--ds-teal) 13%,transparent);color:var(--ds-teal)}
+.course .course-card .tag.is-free{background:color-mix(in srgb,var(--ds-ink) 8%,transparent);color:var(--ds-ink)}
+
+.course .steps{list-style:none;margin:0 0 6px;padding:0;counter-reset:st}
+.course .steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:14.5px;line-height:25px}
+.course .steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ds-teal);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.course .steps b{font-weight:700}
+.course .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.02em}
+.course .pay-num{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--ds-muted);border:1px solid var(--ds-hairline);font-size:16px}
+.course .small{margin:14px 0 0;font-size:12.5px;line-height:21px;color:var(--ds-ink-3)}
+.course .free-list{margin:0;padding:0;list-style:none}
+.course .free-list li{padding:9px 0;border-bottom:1px solid var(--ds-hairline);font-size:14px;line-height:23px}
+.course .free-list li:last-child{border-bottom:0}
+.course .free-list a{color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ds-hairline)}
+.course .free-list a:hover{color:var(--ds-teal);border-bottom-color:var(--ds-teal)}
+.course .free-list .hint{display:block;font-size:12.5px;font-weight:400;color:var(--ds-ink-2);border:0}
+.course .cta-row{margin:20px 0 0}
+.course .cta-row .file-button{width:100%}
+
+/* صفحة الكود */
+.course .gate{margin:18px 0 0;padding:18px;border:1px solid var(--ds-hairline);border-radius:18px;background:var(--ds-background-2)}
+.course .gate label{display:block;font-size:13px;font-weight:700;color:var(--ds-ink-2);margin:0 0 8px}
+.course .gate-row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.course .gate-input{flex:1 1 100%;min-width:0;width:100%;box-sizing:border-box;min-height:52px;padding:12px 14px;border:1px solid var(--ds-hairline);border-radius:12px;background:var(--ds-background-1);color:var(--ds-ink);font:inherit;font-size:17px;text-align:center;letter-spacing:.06em;direction:ltr}
+.course .gate-input:focus-visible{outline:2px solid var(--ds-teal);outline-offset:1px}
+.course .gate-btn{flex:0 0 auto;width:100%;min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--ds-ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.course .gate-msg{margin:10px 0 0;font-size:13.5px;line-height:22px;min-height:22px}
+.course .gate-msg.is-err{color:var(--ds-red);font-weight:600}
+.course .gate-msg.is-ok{color:var(--ds-teal);font-weight:600}
+.course .paid{display:none;margin:18px 0 0}
+.course .paid.is-open{display:block}
+.course .paid .course-card{border-color:color-mix(in srgb,var(--ds-teal) 35%,var(--ds-hairline))}
+.course .logout{margin:16px 0 0;font-size:12.5px}
+.course .logout button{background:none;border:0;padding:0;color:var(--ds-ink-3);font:inherit;text-decoration:underline;cursor:pointer}
+
+@media(min-width:560px){
+  .course .gate-row{flex-wrap:nowrap}
+  .course .gate-input{flex:1 1 auto}
+  .course .gate-btn{width:auto}
+}

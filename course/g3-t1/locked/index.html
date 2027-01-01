@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>الكورس — مراجعة الترم الأول — دراسات تالتة إعدادي</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#f4efec" />
+<link rel="icon" href="/icon.jpg" />
+<link rel="apple-touch-icon" href="/icon.jpg" />
+<link rel="stylesheet" href="/main.css" />
+<link rel="stylesheet" href="/course/course.css" />
+</head>
+<body>
+<main class="file-card course">
+
+  <header class="file-header">
+    <div class="course-hero">
+      <img class="course-photo" src="/assets/mostafa-3G2XJBRC.jpg" alt="الأستاذ مصطفى رمضان" />
+      <div>
+        <p class="course-kicker">كورس المشتركين</p>
+        <h1 class="file-title">مراجعة الترم الأول — دراسات تالتة إعدادي</h1>
+        <p class="file-fact" id="page-fact">اكتب الكود اللي المستر بعتهولك</p>
+      </div>
+    </div>
+    <p class="file-intro" id="page-intro">الكود بيقفل صفحة الكورس، وفيه ملف الإجابات وجروب الكورس وحصة المراجعة. لو معاك الكود اكتبه تحت وهيفتح على الجهاز ده.</p>
+  </header>
+
+  <div class="gate" id="gate">
+    <label for="code">كود الكورس</label>
+    <form class="gate-row" id="gate-form" autocomplete="off">
+      <input class="gate-input" id="code" name="code" type="text" inputmode="latin" autocapitalize="characters" spellcheck="false" placeholder="ABQARA149" aria-describedby="gate-msg" />
+      <button class="gate-btn" type="submit">افتح الكورس</button>
+    </form>
+    <p class="gate-msg" id="gate-msg" role="status"></p>
+  </div>
+
+  <section class="paid" id="paid">
+    <div class="file-group-head">
+      <p class="file-group-label">الكورس مفتوح</p>
+      <h2 class="file-group-title">اتفضل — كل حاجة تحت</h2>
+    </div>
+
+    <div class="course-card">
+      <span class="tag">١ · الأساس</span>
+      <h3>ملف الإجابات بالشرح</h3>
+      <p>٧٦١ سؤالًا من ٤٠ اختبارًا — الإجابة الصح وسببها لكل سؤال. PDF ١٢٩ صفحة.</p>
+      <p style="margin-top:12px">
+        <a class="file-button" id="pdf-link" href="#" target="_blank" rel="noopener">نزّل ملف الإجابات (PDF)</a>
+      </p>
+    </div>
+
+    <div class="course-card">
+      <span class="tag">٢ · متابعة</span>
+      <h3>جروب واتساب الكورس</h3>
+      <p>ابعت للمستر من نفس رقمك اللي اشتركت بيه، وهو هيدخّلك جروب الكورس.</p>
+      <p style="margin-top:12px">
+        <a class="file-button" id="wa-link" href="#" target="_blank" rel="noopener">اطلب دخول الجروب</a>
+      </p>
+    </div>
+
+    <div class="course-card">
+      <span class="tag">٣ · قبل الامتحان</span>
+      <h3>حصة المراجعة اللايف</h3>
+      <p>الميعاد هيتعلن في جروب الكورس قبل الامتحان. الحصة للمشتركين بس.</p>
+    </div>
+
+    <p class="small">
+      الملف والكود لمشترك واحد. متشاركهمش مع حد — ده اللي بيخلّي الكورس يكمل.
+    </p>
+    <p class="logout"><button type="button" id="lock-again">اقفل الصفحة على الجهاز ده</button></p>
+  </section>
+
+  <footer class="file-closing">
+    <p class="file-channel">الأستاذ مصطفى رمضان — العباقرة في الدراسات الاجتماعية</p>
+    <p class="file-channel"><a href="/course/g3-t1/">صفحة الكورس</a> · <a href="https://abqara-social.github.io/">المنصة</a></p>
+  </footer>
+</main>
+
+<script src="/course/config.js"></script>
+<script>
+(function () {
+  var cfg = window.ABQARA_COURSE || {};
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('code');
+  var msg = document.getElementById('gate-msg');
+  var paid = document.getElementById('paid');
+  var gate = document.getElementById('gate');
+
+  function norm(v) {
+    return String(v || '').replace(/\s+/g, '').toUpperCase();
+  }
+
+  function open() {
+    var pdf = document.getElementById('pdf-link');
+    var wa = document.getElementById('wa-link');
+    if (cfg.pdf) pdf.href = cfg.pdf;
+    if (cfg.whatsapp) {
+      wa.href = 'https://wa.me/' + cfg.whatsapp;
+    }
+    paid.classList.add('is-open');
+    gate.style.display = 'none';
+    msg.textContent = '';
+    var fact = document.getElementById('page-fact');
+    var intro = document.getElementById('page-intro');
+    if (fact) fact.textContent = 'الكورس مفتوح على الجهاز ده';
+    if (intro) intro.style.display = 'none';
+  }
+
+  try {
+    if (cfg.code && localStorage.getItem(cfg.storageKey || 'abqara-course-g3-t1') === norm(cfg.code)) {
+      open();
+    }
+  } catch (e) {}
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var typed = norm(input.value);
+    if (!typed) {
+      msg.className = 'gate-msg is-err';
+      msg.textContent = 'اكتب الكود الأول.';
+      return;
+    }
+    if (cfg.code && typed === norm(cfg.code)) {
+      try { localStorage.setItem(cfg.storageKey || 'abqara-course-g3-t1', typed); } catch (e) {}
+      open();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      msg.className = 'gate-msg is-err';
+      msg.textContent = 'الكود مش صح. راجع الكود اللي المستر بعتهولك وجرب تاني.';
+    }
+  });
+
+  var again = document.getElementById('lock-again');
+  if (again) {
+    again.addEventListener('click', function () {
+      try { localStorage.removeItem(cfg.storageKey || 'abqara-course-g3-t1'); } catch (e) {}
+      paid.classList.remove('is-open');
+      gate.style.display = '';
+      var fact2 = document.getElementById('page-fact');
+      var intro2 = document.getElementById('page-intro');
+      if (fact2) fact2.textContent = 'اكتب الكود اللي المستر بعتهولك';
+      if (intro2) intro2.style.display = '';
+      input.value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
