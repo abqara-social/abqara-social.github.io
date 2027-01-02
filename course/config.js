@@ -9,6 +9,6 @@ window.ABQARA_COURSE = {
   price: 149,
   wallet: "01050684361",
   whatsapp: "201050684361",
-  pdf: "/course/files/g3-t1-answers.pdf",
+  pdf: "/course/files/cf00496af270b055e4419721.pdf",
   storageKey: "abqara-course-g3-t1"
 };

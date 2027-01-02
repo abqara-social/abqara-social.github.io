@@ -20,10 +20,10 @@
       <div>
         <p class="course-kicker">كورس المشتركين</p>
         <h1 class="file-title">مراجعة الترم الأول — دراسات تالتة إعدادي</h1>
-        <p class="file-fact" id="page-fact">اكتب الكود اللي المستر بعتهولك</p>
+        <p class="file-fact" id="page-fact">الصفحة دي للمشتركين</p>
       </div>
     </div>
-    <p class="file-intro" id="page-intro">الكود بيقفل صفحة الكورس، وفيه ملف الإجابات وجروب الكورس وحصة المراجعة. لو معاك الكود اكتبه تحت وهيفتح على الجهاز ده.</p>
+    <p class="file-intro" id="page-intro">صفحة الكورس للمشتركين: فيها ملف الإجابات وجروب الكورس وحصة المراجعة. اكتب الكود اللي المستر بعتهولك تحت، وهيفتح على الجهاز ده.</p>
   </header>
 
   <div class="gate" id="gate">
@@ -37,8 +37,8 @@
 
   <section class="paid" id="paid">
     <div class="file-group-head">
-      <p class="file-group-label">الكورس مفتوح</p>
-      <h2 class="file-group-title">اتفضل — كل حاجة تحت</h2>
+      <p class="file-group-label">للمشتركين</p>
+      <h2 class="file-group-title">اتفضل، كل حاجة تحت</h2>
     </div>
 
     <div class="course-card">
@@ -68,7 +68,7 @@
     <p class="small">
       الملف والكود لمشترك واحد. متشاركهمش مع حد — ده اللي بيخلّي الكورس يكمل.
     </p>
-    <p class="logout"><button type="button" id="lock-again">اقفل الصفحة على الجهاز ده</button></p>
+    <p class="logout"><button type="button" id="lock-again">امسح الكود من الجهاز ده</button></p>
   </section>
 
   <footer class="file-closing">
@@ -103,7 +103,7 @@
     msg.textContent = '';
     var fact = document.getElementById('page-fact');
     var intro = document.getElementById('page-intro');
-    if (fact) fact.textContent = 'الكورس مفتوح على الجهاز ده';
+    if (fact) fact.textContent = 'أهلاً بيك في الكورس';
     if (intro) intro.style.display = 'none';
   }
 
@@ -139,7 +139,7 @@
       gate.style.display = '';
       var fact2 = document.getElementById('page-fact');
       var intro2 = document.getElementById('page-intro');
-      if (fact2) fact2.textContent = 'اكتب الكود اللي المستر بعتهولك';
+      if (fact2) fact2.textContent = 'الصفحة دي للمشتركين';
       if (intro2) intro2.style.display = '';
       input.value = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
