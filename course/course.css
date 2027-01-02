@@ -56,3 +56,4 @@
   .course .gate-input{flex:1 1 auto}
   .course .gate-btn{width:auto}
 }
+.course .paid-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--ds-muted);border:1px solid var(--ds-hairline);font-size:13.5px;line-height:22px;font-weight:600;color:var(--ds-ink)}

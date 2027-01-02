@@ -45,9 +45,7 @@
       <span class="tag">١ · الأساس</span>
       <h3>ملف الإجابات بالشرح</h3>
       <p>٧٦١ سؤالًا من ٤٠ اختبارًا — الإجابة الصح وسببها لكل سؤال. PDF ١٢٩ صفحة.</p>
-      <p style="margin-top:12px">
-        <a class="file-button" id="pdf-link" href="#" target="_blank" rel="noopener">نزّل ملف الإجابات (PDF)</a>
-      </p>
+      <p class="paid-note">ملف الإجابات بيوصلك على واتساب من المستر بعد ما يرد عليك بالكود.</p>
     </div>
 
     <div class="course-card">
@@ -92,9 +90,7 @@
   }
 
   function open() {
-    var pdf = document.getElementById('pdf-link');
     var wa = document.getElementById('wa-link');
-    if (cfg.pdf) pdf.href = cfg.pdf;
     if (cfg.whatsapp) {
       wa.href = 'https://wa.me/' + cfg.whatsapp;
     }
